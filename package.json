@@ -1,0 +1,15 @@
+{
+  "name": "microservices",
+  "version": "0.0.0",
+  "description": "",
+  "keywords": [],
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HassanAhmadAli/CFY.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1",
+  "dependencies": {}
+}

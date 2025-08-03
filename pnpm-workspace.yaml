@@ -1,0 +1,11 @@
+packages:
+  - api/*
+  - apps/*
+  - lib/*
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - "@tailwindcss/oxide"
+  - argon2
+  - bcrypt
+  - esbuild

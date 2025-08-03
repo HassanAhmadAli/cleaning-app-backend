@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.node.json",
+  "compilerOptions": {},
+  "include": [
+    "src/**/*",
+    "tests/**/*",
+    "test/config",
+    "types",
+  ]
+}

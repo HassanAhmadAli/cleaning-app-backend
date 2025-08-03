@@ -1,0 +1,8 @@
+**/node_modules/
+**/public/
+**/dist/
+**/coverage/
+**/log.txt
+**/.env
+pnpm-lock.yaml
+**/tsconfig.tsbuildinfo

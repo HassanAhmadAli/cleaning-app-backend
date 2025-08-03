@@ -1,0 +1,32 @@
+
+import express from "express";
+import type {
+    Request,
+    Response,
+    NextFunction,
+} from "express";
+import cors from "cors";
+import helmet from "helmet"
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
+import { env, errorHandler } from "@spark/lib-shared";
+import bodyParser from "body-parser";
+export const app = express();
+app.use(cors({
+    origin: /^.*/
+}))
+app.use(
+    helmet({
+        hidePoweredBy: true,
+    })
+);
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+    setTimeout(next, 0);
+});
+app.use(morgan("tiny"));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(express.static(env.SERVER_PUBLIC_DIRECTORY));
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(errorHandler);
