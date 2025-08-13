@@ -1,37 +1,43 @@
-import mongoose, { type InferSchemaType } from "mongoose";
+import mongoose from "mongoose";
 import jsonwebtoken from "jsonwebtoken";
 import _ from "lodash";
 import { hash, verify } from "argon2";
 import { env } from "../utils/env.js";
 import { sendingMail } from "../lib/nodemailer.js";
-
-const UserMongooseSchema = new mongoose.Schema(
-  {
-    name: { type: mongoose.SchemaTypes.String, required: true },
-    email: { type: mongoose.SchemaTypes.String, required: true, unique: true },
-    password: { type: mongoose.SchemaTypes.String, required: true },
-    isVerified: {
-      type: mongoose.SchemaTypes.Boolean,
-      required: false,
-      default: false,
-    },
-    verificationPin: {
-      pin: { type: mongoose.SchemaTypes.Number, required: false },
-      expiresAt: { type: Date, required: false },
-    },
+export const UserMongooseSchemaObject = {
+  name: { type: mongoose.SchemaTypes.String, required: true },
+  email: { type: mongoose.SchemaTypes.String, required: true, unique: true },
+  password: { type: mongoose.SchemaTypes.String, required: true },
+  isVerified: {
+    type: mongoose.SchemaTypes.Boolean,
+    required: false,
+    default: false,
   },
-  { timestamps: true }
+  verificationPin: {
+    pin: { type: mongoose.SchemaTypes.Number, required: false },
+    expiresAt: { type: Date, required: false },
+  },
+} as const;
+export const UserMongooseSchema = new mongoose.Schema(
+  UserMongooseSchemaObject,
+  {
+    timestamps: true
+    // , discriminatorKey: "kind"
+  } as const
 );
-export interface UserDoc extends InferSchemaType<typeof UserMongooseSchema> {
-  getJsonWebToken: () => string;
+
+export interface UserDocFunctions {
+  getJsonWebToken: () => void;
   setVerificationPin: () => Promise<number>;
   sendVerificationEmail: () => Promise<void>;
+  // add Function Declarations here
 }
 
 UserMongooseSchema.methods.getJsonWebToken = function (): string {
-  const token = jsonwebtoken.sign(_.pick(this, "_id"), env.jwtPrivateKey);
+  const token = jsonwebtoken.sign(_.pick((this), "_id"), env.jwtPrivateKey);
   return token;
-};
+};;
+
 UserMongooseSchema.methods.setVerificationPin =
   async function (): Promise<number> {
     let pin = 123456;
@@ -56,7 +62,6 @@ UserMongooseSchema.methods.sendVerificationEmail =
       });
     }
   };
-export const UserModel = mongoose.model<UserDoc>("User", UserMongooseSchema);
 
 export const hashPassword = hash;
 
