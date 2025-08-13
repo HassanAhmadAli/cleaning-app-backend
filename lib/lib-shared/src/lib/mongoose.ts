@@ -13,3 +13,10 @@ export const DisconnectFromMongodb = async () => {
 export const getOpenedMongodbInstance = () => {
   return mongoose.connection.db;
 };
+
+export const CloneSchemaFields = <X extends mongoose.Schema, Y extends mongoose.Schema>(targetSchema: X, sourceSchema: Y) => {
+  Object.assign(targetSchema.methods, sourceSchema.methods);
+  Object.assign(targetSchema.statics, sourceSchema.statics);
+  Object.assign(targetSchema.query, sourceSchema.query);
+  Object.assign(targetSchema.virtuals, sourceSchema.virtuals);
+}

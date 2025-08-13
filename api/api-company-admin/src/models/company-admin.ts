@@ -1,5 +1,5 @@
 import { AdminMongooseSchemaObject, AdminMongooseSchema } from "@spark/lib-admin"
-import { CompanyAdminCollectionName } from "@spark/lib-shared"
+import { CloneSchemaFields, CompanyAdminCollectionName } from "@spark/lib-shared"
 import type { AdminDocFunctions } from "@spark/lib-admin"
 import mongoose from "mongoose";
 
@@ -10,6 +10,7 @@ export const CompanyAdminMongooseSchema = new mongoose.Schema(
     } as const,
     { timestamps: true } as const
 )
+CloneSchemaFields(CompanyAdminMongooseSchema, AdminMongooseSchema)
 
 export interface CompanyAdminDocFunctions extends AdminDocFunctions {
     // add function declarations here
