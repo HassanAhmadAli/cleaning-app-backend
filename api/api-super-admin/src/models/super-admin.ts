@@ -16,3 +16,4 @@ export interface SuperAdminDocFunctions extends AdminDocFunctions {
 };
 export type SuperAdminDoc = mongoose.InferSchemaType<typeof SuperAdminMongooseSchema> & AdminDocFunctions;
 export const SuperAdminModel = mongoose.model<SuperAdminDoc>(SuperAdminCollectionName, SuperAdminMongooseSchema);
+const x = new SuperAdminModel();

@@ -63,8 +63,12 @@ UserMongooseSchema.methods.sendVerificationEmail =
     }
   };
 
-export const hashPassword = hash;
+export const hashPassword = ({ rawPassword }
+  : { rawPassword: string }) =>
+  hash(rawPassword);;
 
-export const comparePasswordWithHash = verify;
+export const comparePasswordWithHash = ({ rawPassword, hashedPassword }
+  : { rawPassword: string, hashedPassword: string }) =>
+  verify(rawPassword, hashedPassword);
 
 export * from "./user.zod.js"

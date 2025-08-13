@@ -1,1 +1,1 @@
-export * from "./model/admin.js"
+export * from "./models/admin.js"
