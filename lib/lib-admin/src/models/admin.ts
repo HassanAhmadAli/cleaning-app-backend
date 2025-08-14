@@ -13,5 +13,8 @@ export const AdminMongooseSchema = new mongoose.Schema(
 )
 export interface AdminDocFunctions extends UserDocFunctions {
   // add Function Declarations here
+   
+  
 }
+
 export * from "./admin.zod.js"
