@@ -6,4 +6,4 @@ export const companyInputSchema = z.object({
     catchPhrase: z.string(),
     bs: z.string(),
     category: z.string()
-});
+} as const);

@@ -29,11 +29,11 @@ const PostMongooseSchema = new mongoose.Schema({
         type: [{ type: mongoose.Schema.Types.ObjectId, ref: ModelNames.Customer }],
         default: [],
     },
-});
+} as const);
 
 export type PostDoc = mongoose.InferSchemaType<typeof PostMongooseSchema>;
 export const PostModel = mongoose.model<PostDoc>(
     ModelNames.Post,
     PostMongooseSchema
 );
-export * from "./post.zod.js"
+export * from "./post.zod.js";

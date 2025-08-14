@@ -1,5 +1,5 @@
-import { AdminMongooseSchemaObject, AdminMongooseSchema } from "@spark/lib-admin"
-import type { AdminDocFunctions } from "@spark/lib-admin"
+import { type AdminDocFunctions, AdminMongooseSchemaObject, AdminMongooseSchema } from "./admin.js"
+
 import mongoose from "mongoose";
 import { CloneSchemaFields, ModelNames } from "@spark/lib-shared"
 
@@ -13,8 +13,8 @@ export const RegionalAdminMongooseSchema = new mongoose.Schema(
     } as const
 );
 CloneSchemaFields(RegionalAdminMongooseSchema, AdminMongooseSchema);
-export interface RegionalAdminDocFunctions extends AdminDocFunctions {
+export type RegionalAdminDocFunctions = AdminDocFunctions & {
     // add function declarations here
 };
 export type RegionalAdminDoc = mongoose.InferSchemaType<typeof RegionalAdminMongooseSchema> & AdminDocFunctions;
-export const RegionalAdminModel = mongoose.model<RegionalAdminDoc>(ModelNames.RegionalAdminCollectionName, RegionalAdminMongooseSchema);
+export const RegionalAdminModel = mongoose.model<RegionalAdminDoc>(ModelNames.RegionalAdmin, RegionalAdminMongooseSchema);

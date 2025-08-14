@@ -15,3 +15,4 @@ const orderSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 export const Order = mongoose.model(ModelNames.Order, orderSchema);
+export * from "./order.zod.js";

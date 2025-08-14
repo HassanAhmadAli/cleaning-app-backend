@@ -8,4 +8,4 @@ export const addressInputSchema = z.object({
     city: z.string(),
     zipcode: z.string(),
     geo: geoInputSchema,
-});
+} as const);

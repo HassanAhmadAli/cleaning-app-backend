@@ -3,7 +3,7 @@ import { ObjectIDSchema } from "../utils/zod.js";
 import {
     PostCategoryEnum
 } from "../utils/constants.js";
-export const PostOutputSchema = z.object({
+export const PostInputSchema = z.object({
     _id: ObjectIDSchema.optional(),
     author: ObjectIDSchema,
     title: z.string(),
@@ -11,4 +11,4 @@ export const PostOutputSchema = z.object({
     commentsList: ObjectIDSchema.array().default([]),
     category: z.enum(Object.values(PostCategoryEnum)),
 } as const);
-export const PostInputSchema = PostOutputSchema;
+export const PostOutputSchema = PostInputSchema;

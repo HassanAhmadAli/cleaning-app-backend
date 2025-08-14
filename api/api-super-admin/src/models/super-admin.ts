@@ -17,5 +17,5 @@ CloneSchemaFields(SuperAdminMongooseSchema, AdminMongooseSchema);
 export interface SuperAdminDocFunctions extends AdminDocFunctions {
     // add function declarations here
 };
-export type SuperAdminDoc = mongoose.InferSchemaType<typeof SuperAdminMongooseSchema> & AdminDocFunctions;
-export const SuperAdminModel = mongoose.model<SuperAdminDoc>(ModelNames.SuperAdminCollectionName, SuperAdminMongooseSchema);
+export type SuperAdminDoc = mongoose.HydratedDocument<mongoose.InferSchemaType<typeof SuperAdminMongooseSchema>> & AdminDocFunctions;
+export const SuperAdminModel = mongoose.model<SuperAdminDoc>(ModelNames.SuperAdmin, SuperAdminMongooseSchema);

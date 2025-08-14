@@ -1,0 +1,26 @@
+import mongoose from "mongoose"
+import {
+    CloneSchemaFields
+} from "../lib/mongoose.js"
+import {
+    UserMongooseSchema,
+    UserMongooseSchemaObject,
+    type UserDocFunctions
+} from "./user.js"
+import { ModelNames } from "../utils/constants.js";
+
+export const CustomerMongooseSchema = new mongoose.Schema(
+    {
+        ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject)
+        // add more here
+    } as const,
+    {
+        timestamps: true
+    } as const
+);
+CloneSchemaFields(CustomerMongooseSchema, UserMongooseSchema);
+export type CustomerDocFunctions = UserDocFunctions & {
+    // add Function Declarations here
+}
+export type CustomerDoc = mongoose.HydratedDocument<mongoose.InferSchemaType<typeof CustomerMongooseSchema>> & CustomerDocFunctions;
+export const CustomerModel = mongoose.model<CustomerDoc>(ModelNames.Customer, CustomerMongooseSchema);

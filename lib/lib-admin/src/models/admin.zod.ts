@@ -1,3 +1,3 @@
-import { UserInputSchema } from "@spark/lib-shared";
+import { UserInputSchema } from "@spark/lib-shared/frontend";
 
 export const AdminInputSchema = UserInputSchema.extend({});

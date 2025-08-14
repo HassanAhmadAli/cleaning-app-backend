@@ -14,7 +14,7 @@ export const AdminMongooseSchema = new mongoose.Schema(
 )
 CloneSchemaFields(AdminMongooseSchema, UserMongooseSchema);
 
-export interface AdminDocFunctions extends UserDocFunctions {
+export type AdminDocFunctions = UserDocFunctions & {
   // add Function Declarations here
 }
 export * from "./admin.zod.js"

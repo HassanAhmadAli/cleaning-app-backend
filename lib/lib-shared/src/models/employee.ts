@@ -1,6 +1,7 @@
 import mongoose from "mongoose"
-import { CloneSchemaFields, UserMongooseSchema, UserMongooseSchemaObject, type UserDocFunctions } from "@spark/lib-shared"
-import { ModelNames } from "@spark/lib-shared"
+import { UserMongooseSchema, UserMongooseSchemaObject, type UserDocFunctions } from "./user.js"
+import { CloneSchemaFields, } from "../lib/mongoose.js"
+import { ModelNames } from "../utils/constants.js"
 
 export const EmployeeMongooseSchema = new mongoose.Schema(
     {
@@ -13,8 +14,9 @@ export const EmployeeMongooseSchema = new mongoose.Schema(
 )
 CloneSchemaFields(EmployeeMongooseSchema, UserMongooseSchema);
 
-export interface EmployeeDocFunctions extends UserDocFunctions {
+export type EmployeeDocFunctions = UserDocFunctions & {
     // add Function Declarations here
 }
 export type EmployeeDoc = EmployeeDocFunctions & mongoose.InferSchemaType<typeof EmployeeMongooseSchema>
-export const EmployeeModel = mongoose.model<EmployeeDoc>(ModelNames.EmplyeeCollectionName, EmployeeMongooseSchema)
+export const EmployeeModel = mongoose.model<EmployeeDoc>(ModelNames.Emplyee, EmployeeMongooseSchema)
+export * from "./employee.zod.js";

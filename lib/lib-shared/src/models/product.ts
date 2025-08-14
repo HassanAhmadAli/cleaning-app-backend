@@ -17,15 +17,14 @@ const productMongooseSchema = new mongoose.Schema(
             rate: { type: Number, required: true },
             count: { type: Number, required: true },
         },
-    },
+    } as const,
     {
         timestamps: true,
-    }
+    } as const
 );
-
 
 export const ProductModel = mongoose.model(
     ModelNames.Product,
     productMongooseSchema
 );
-export * from "./product.zod.js"
+export * from "./product.zod.js";

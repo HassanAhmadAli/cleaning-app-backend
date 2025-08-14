@@ -36,7 +36,7 @@ export interface UserDocFunctions {
 UserMongooseSchema.methods.getJsonWebToken = function (): string {
   const token = jsonwebtoken.sign(_.pick((this), "_id"), env.jwtPrivateKey);
   return token;
-};;
+};
 
 UserMongooseSchema.methods.setVerificationPin =
   async function (): Promise<number> {
@@ -71,4 +71,4 @@ export const comparePasswordWithHash = ({ rawPassword, hashedPassword }
   : { rawPassword: string, hashedPassword: string }) =>
   verify(rawPassword, hashedPassword);
 
-export * from "./user.zod.js"
+export * from "./user.zod.js";
