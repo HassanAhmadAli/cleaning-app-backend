@@ -11,6 +11,7 @@ export const createSupperAdmin = async () => {
       name: "root",
       email:"super-admin@CFY.com",
       password: await hashPassword({rawPassword:"admin-super@CFY2"}),
+      isVerified:true
 
     });
     logger.info("Added super-admin done");
