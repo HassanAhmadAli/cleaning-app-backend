@@ -1,12 +1,10 @@
 import express from "express";
-import { 
-    login ,
-    logout,
-    forgetPassword,
-    verifyPassResetCode,
-    resetPassword
-} from "@/controllers/Auth/export.js";
 
+import{login} from "@/controllers/Auth/login.js"
+import{logout} from "@/controllers/Auth/logout.js"
+import{forgetPassword} from "@/controllers/Auth/forgetPassword.js"
+import{verifyPassResetCode} from "@/controllers/Auth/verifyPassResetCode.js"
+import{resetPassword} from "@/controllers/Auth/resetPassword.js"
 import auth from "@/middleware/auth.middleware.js";
 
 

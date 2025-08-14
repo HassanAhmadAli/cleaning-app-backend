@@ -50,6 +50,13 @@ export const envSchema = z
         if (arg == undefined) return path.resolve(__dirname, "../../public");
         return arg;
       }),
+      SERVER_IMAGE_DIRECTORY: z
+      .string()
+      .optional()
+      .transform((arg) => {
+        if (arg == undefined) return path.resolve(__dirname, "../../../..");
+        return arg;
+      }),
     LOG_FILE: z
       .string()
       .optional()

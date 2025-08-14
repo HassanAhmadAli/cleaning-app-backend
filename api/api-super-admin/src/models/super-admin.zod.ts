@@ -10,7 +10,6 @@ export const LoginSuperAdminInputSchema = SuperAdminInputSchema.pick({
   password: true,
 });
 
-
 export const changePasswordSchema = SuperAdminInputSchema.pick({
   password: true,
 }).extend({

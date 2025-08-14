@@ -1,5 +1,0 @@
-export * from "./login.js"
-export * from "./logout.js"
-export * from "./forgetPassword.js"
-export * from "./verifyPassResetCode.js"
-export * from "./resetPassword.js"

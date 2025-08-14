@@ -1,27 +1,35 @@
-import { type Response, type NextFunction } from "express";
+import { type Response,type NextFunction} from "express";
 import { type AuthRequest } from "@/middleware/auth.middleware.js";
 import {
     SuperAdminModel,
     SuperAdminInputSchema,
     FileSchema
 } from "@/models/super-admin.js";
-import { comparePasswordWithHash,AppError,path } from "@spark/lib-shared"
+import { env,AppError  } from "@spark/lib-shared"
+import path from "path";
+import deleteFile from "@/utils/deleteImage.js"
+
+
 
 
 const updateProfiSchema = SuperAdminInputSchema.pick({
     name: true,
-    email: true,
-})
-export const updateProfile = async (req: AuthRequest, res: Response, next: NextFunction) => {
+}).partial();
+export const updateProfile = async (req: AuthRequest, res: Response,next:NextFunction) => {
     const id = req.id;
     const data = updateProfiSchema.parse(req.body);
     if (req.file !== undefined) {
         FileSchema.parse(req.file);
         const oldImage = await SuperAdminModel.findById(id);
-        const oldFilePath = path.join(__dirname, '../public/admins/uploads/' + oldImage?.image);
-        
-    }
-    const edit = await SuperAdminModel.findByIdAndUpdate(id, { data}, { new: true });
+        if(oldImage?.image !== null){
+        const oldFilePath = path.join(env.SERVER_IMAGE_DIRECTORY,"/api/api-super-admin/public/uploads/"+ oldImage?.image);
+           deleteFile(oldFilePath)
+        }else{
+            return next(new AppError("you must upload image then update", 404));
+        }
+          }
+
+    const edit = await SuperAdminModel.findByIdAndUpdate(id,{name:data?.name,image:req.file?.filename},{ new: true }).select(['-password','-verificationPin','-passwordResetVerified']);
     res.status(200).json({
         state: "Success",
         message: "Updated Account successfully",
