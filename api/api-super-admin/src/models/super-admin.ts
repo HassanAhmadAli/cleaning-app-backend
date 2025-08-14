@@ -1,9 +1,13 @@
 import { AdminMongooseSchemaObject, AdminMongooseSchema } from "@spark/lib-admin"
 import type { AdminDocFunctions } from "@spark/lib-admin"
 import mongoose from "mongoose";
-import { SuperAdminCollectionName,env} from "@spark/lib-shared";
+
+import { env} from "@spark/lib-shared";
 import jsonwebtoken from "jsonwebtoken";
 import _ from "lodash";
+
+import { CloneSchemaFields, ModelNames } from "@spark/lib-shared";
+
 
 export const SuperAdminMongooseSchema = new mongoose.Schema(
     {
@@ -14,8 +18,11 @@ export const SuperAdminMongooseSchema = new mongoose.Schema(
 
           
     } as const,
-    { timestamps: true } as const
-)
+    {
+        timestamps: true
+    } as const
+);
+CloneSchemaFields(SuperAdminMongooseSchema, AdminMongooseSchema);
 
 export interface SuperAdminDocFunctions extends AdminDocFunctions {
     // add function declarations here
@@ -27,7 +34,9 @@ SuperAdminMongooseSchema.methods.getJsonWebToken = function (): string {
   return token;
 };
 export type SuperAdminDoc = mongoose.InferSchemaType<typeof SuperAdminMongooseSchema> & AdminDocFunctions;
-export const SuperAdminModel = mongoose.model<SuperAdminDoc>(SuperAdminCollectionName, SuperAdminMongooseSchema);
-const x = new SuperAdminModel();
+
+export const SuperAdminModel = mongoose.model<SuperAdminDoc>(ModelNames.SuperAdmin, SuperAdminMongooseSchema);
+
 export * from "./super-admin.zod.js"
 export * from "./file-schema.js"
+

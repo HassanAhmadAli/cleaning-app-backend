@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import { UserMongooseSchema, UserMongooseSchemaObject, type UserDocFunctions } from "@spark/lib-shared"
+import { CloneSchemaFields, UserMongooseSchema, UserMongooseSchemaObject, type UserDocFunctions } from "@spark/lib-shared"
 
 export const AdminMongooseSchemaObject = {
   ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject)
@@ -9,8 +9,11 @@ export const AdminMongooseSchemaObject = {
 export const AdminMongooseSchema = new mongoose.Schema(
   AdminMongooseSchemaObject,
   {
-  }
+    timestamps: true
+  } as const
 )
+CloneSchemaFields(AdminMongooseSchema, UserMongooseSchema);
+
 export interface AdminDocFunctions extends UserDocFunctions {
   // add Function Declarations here
    
