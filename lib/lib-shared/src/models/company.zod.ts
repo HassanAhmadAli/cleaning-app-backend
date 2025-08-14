@@ -5,4 +5,5 @@ export const companyInputSchema = z.object({
     name: z.string(),
     catchPhrase: z.string(),
     bs: z.string(),
+    category: z.string()
 });

@@ -8,6 +8,8 @@ export const ModelNames = {
     Post: "Post",
     Comment: "Comment",
     PostsList: "PostList",
+    Company: "Company",
+    Order: "Order"
 } as const
 //
 export const userRules = {
