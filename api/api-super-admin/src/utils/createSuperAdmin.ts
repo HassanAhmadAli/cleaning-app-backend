@@ -1,14 +1,22 @@
-import { argon2 } from "@/lib/argon.js";
+
+import {hashPassword} from "@spark/lib-shared"
 import { SuperAdminModel } from "@/models/super-admin.js";
+import { logger } from "@spark/lib-shared";
+
 export const createSupperAdmin = async () => {
-  const admin = await SuperAdminModel.findOne({ role: "super-admin" });
-  if (!admin) {
+  const admin = await SuperAdminModel.find({});
+
+  if (admin.length == 0) {
     await SuperAdminModel.create({
-      email: "super-admin@gmail.com",
-      password: await argon2.hash("123456789"),
       name: "root",
-      role: "super-admin",
+      email:"super-admin@CFY.com",
+      password: await hashPassword({rawPassword:"admin-super@CFY2"}),
+      isVerified:true
+
     });
+    logger.info("Added super-admin done");
+  } else {
+    logger.info("Super-admin is exist ");
   }
-  // logger.info("Added super-admin done");
+
 };

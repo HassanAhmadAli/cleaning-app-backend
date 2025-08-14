@@ -16,5 +16,7 @@ CloneSchemaFields(AdminMongooseSchema, UserMongooseSchema);
 
 export type AdminDocFunctions = UserDocFunctions & {
   // add Function Declarations here
+
 }
+
 export * from "./admin.zod.js"

@@ -27,13 +27,14 @@ export const UserMongooseSchema = new mongoose.Schema(
 );
 
 export interface UserDocFunctions {
-  getJsonWebToken: () => void;
+  getJsonWebToken: () => string;
   setVerificationPin: () => Promise<number>;
   sendVerificationEmail: () => Promise<void>;
   // add Function Declarations here
 }
 
 UserMongooseSchema.methods.getJsonWebToken = function (): string {
+
   const token = jsonwebtoken.sign(_.pick((this), "_id"), env.jwtPrivateKey);
   return token;
 };
@@ -65,10 +66,10 @@ UserMongooseSchema.methods.sendVerificationEmail =
 
 export const hashPassword = ({ rawPassword }
   : { rawPassword: string }) =>
-  hash(rawPassword);;
+  hash(rawPassword);
 
 export const comparePasswordWithHash = ({ rawPassword, hashedPassword }
   : { rawPassword: string, hashedPassword: string }) =>
-  verify(rawPassword, hashedPassword);
+  verify(hashedPassword, rawPassword);
 
-export * from "./user.zod.js";
+export * from "./user.zod.js"

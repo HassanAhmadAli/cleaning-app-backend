@@ -1,9 +1,20 @@
 import express from "express";
-import { login } from "@/controllers/Auth/login.js";
-import { logout } from "@/controllers/Auth/logout.js";
-// import auth from "@/middleware/admin/authAdmin.js";
+
+import { login } from "@/controllers/Auth/login.js"
+import { logout } from "@/controllers/Auth/logout.js"
+import { forgetPassword } from "@/controllers/Auth/forgetPassword.js"
+import { verifyPassResetCode } from "@/controllers/Auth/verifyPassResetCode.js"
+import { resetPassword } from "@/controllers/Auth/resetPassword.js"
+import auth from "@/middleware/auth.middleware.js";
 
 const router = express.Router();
 
 router.post("/login", login);
-router.get("/logout", logout);
+router.post("/forgetPassword", forgetPassword);
+router.post("/verifyPassResetCode", verifyPassResetCode);
+
+router.put("/resetPassword", auth, resetPassword);
+router.get("/logout", auth, logout);
+
+
+export { router as Authrouter }
