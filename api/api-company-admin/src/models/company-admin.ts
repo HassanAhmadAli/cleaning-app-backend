@@ -1,5 +1,5 @@
 import { AdminMongooseSchemaObject, AdminMongooseSchema } from "@spark/lib-admin"
-import { CloneSchemaFields, CompanyAdminCollectionName } from "@spark/lib-shared"
+import { CloneSchemaFields, ModelNames } from "@spark/lib-shared"
 import type { AdminDocFunctions } from "@spark/lib-admin"
 import mongoose from "mongoose";
 
@@ -16,4 +16,4 @@ export interface CompanyAdminDocFunctions extends AdminDocFunctions {
     // add function declarations here
 };
 export type CompanyAdminDoc = mongoose.InferSchemaType<typeof CompanyAdminMongooseSchema> & AdminDocFunctions;
-export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(CompanyAdminCollectionName, CompanyAdminMongooseSchema);
+export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(ModelNames.CompanyAdminCollectionName, CompanyAdminMongooseSchema);

@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
 import { CloneSchemaFields, UserMongooseSchema, UserMongooseSchemaObject, type UserDocFunctions } from "@spark/lib-shared"
-import { CustomerCollectionName } from "@spark/lib-shared"
+import { ModelNames } from "@spark/lib-shared"
 
 export const CustomerMongooseSchema = new mongoose.Schema(
     {
@@ -16,4 +16,4 @@ export interface CustomerDocFunctions extends UserDocFunctions {
     // add Function Declarations here
 }
 export type CustomerDoc = CustomerDocFunctions & mongoose.InferSchemaType<typeof CustomerMongooseSchema>
-export const CustomerModel = mongoose.model<CustomerDoc>(CustomerCollectionName, CustomerMongooseSchema)
+export const CustomerModel = mongoose.model<CustomerDoc>(ModelNames.CustomerCollectionName, CustomerMongooseSchema)
