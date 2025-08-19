@@ -16,4 +16,4 @@ export type CompanyAdminDocFunctions = AdminDocFunctions & {
     // add function declarations here
 };
 export type CompanyAdminDoc = mongoose.InferSchemaType<typeof CompanyAdminMongooseSchema> & AdminDocFunctions;
-export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(ModelNames.Company, CompanyAdminMongooseSchema);
+export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(ModelNames.CompanyAdmin, CompanyAdminMongooseSchema);
