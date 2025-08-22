@@ -14,6 +14,8 @@ import bodyParser from "body-parser";
 import { Authrouter } from "@/routes/auth.route.js"
 import { Profilrouter } from "@/routes/profile.route.js"//RegionManagementrouter
 import { RegionManagementrouter } from "@/routes/regionManagement.route.js"
+import { CustomerManagementrouter } from "@/routes/customerManagement.route.js"
+import { CompanyManagementrouter } from "@/routes/companyManagement.route.js"
 import path from "path";
 export const app = express();
 app.use(cors({
@@ -38,4 +40,6 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use('/api/Auth', Authrouter)
 app.use('/api/Account', Profilrouter)
 app.use('/api/RegoinManagement', RegionManagementrouter)
+app.use('/api/CompanyManagement', CompanyManagementrouter)
+app.use('/api/CustomerManagement', CustomerManagementrouter)
 app.use(errorHandler);

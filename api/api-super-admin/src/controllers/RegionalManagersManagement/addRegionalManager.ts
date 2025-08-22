@@ -30,6 +30,7 @@ import {RegionalAdminModel,RegionalAdminInputSchema,RegionModel} from "@spark/li
      
     res.status(201).json({ 
         state: "success",
-         message: "add regionalManger successfully" 
+        message: "Added regionalManger successfully",
+
         });
   }

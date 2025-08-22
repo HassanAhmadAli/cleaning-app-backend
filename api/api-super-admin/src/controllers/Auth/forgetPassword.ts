@@ -13,7 +13,7 @@ export const forgetPassword = async (req: Request, res: Response, next: NextFunc
   const data = forgetPasswordSchema.parse(req.body);
   const admin = await SuperAdminModel.findOne({ email: data.email });
   if (!admin) {
-    return next(new AppError("admin is not found ", 404));
+    return next(new AppError("super-admin is not found ", 404));
   }
   else {
     const resetCode = Math.floor(100000 + Math.random() * 900000);

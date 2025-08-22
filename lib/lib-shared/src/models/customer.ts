@@ -11,8 +11,12 @@ import { ModelNames } from "../utils/constants.js";
 
 export const CustomerMongooseSchema = new mongoose.Schema(
     {
-        ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject)
-        // add more here
+        ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject),
+        status: {
+              type: mongoose.SchemaTypes.String,
+              default: "active",
+              enum: ["active", "blocked"]
+            },
     } as const,
     {
         timestamps: true

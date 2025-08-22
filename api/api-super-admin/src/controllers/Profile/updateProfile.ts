@@ -12,6 +12,7 @@ import deleteFile from "@/utils/deleteImage.js"
 
 const updateProfiSchema = SuperAdminInputSchema.pick({
     name: true,
+    email:true
 }).partial();
 export const updateProfile = async (req: AuthRequest, res: Response, next: NextFunction) => {
     const id = req.id;
@@ -27,7 +28,7 @@ export const updateProfile = async (req: AuthRequest, res: Response, next: NextF
         }
     }
 
-    const edit = await SuperAdminModel.findByIdAndUpdate(id, { name: data?.name, image: req.file?.filename }, { new: true }).select(['-password', '-verificationPin', '-passwordResetVerified']);
+    const edit = await SuperAdminModel.findByIdAndUpdate(id, { name: data?.name,email:data?.email, image: req.file?.filename }, { new: true }).select(['-password', '-verificationPin', '-passwordResetVerified']);
     res.status(200).json({
         state: "Success",
         message: "Updated Account successfully",

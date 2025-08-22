@@ -1,0 +1,10 @@
+import { ObjectIDSchema } from "../utils/zod.js"
+import { z } from "zod/v4"
+
+export const ComplaintsCompanyInputSchema = z.object({
+    customerId: ObjectIDSchema,
+    title: z.string(),
+    description: z.string(),
+    
+ 
+} as const);

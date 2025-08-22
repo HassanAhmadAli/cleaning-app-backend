@@ -9,7 +9,10 @@ export const ModelNames = {
     Comment: "Comment",
     PostsList: "PostList",
     Company: "Company",
-    Order: "Order"
+    Order: "Order",
+    Suggestion: "Suggestion",
+    complaintsCompany: "complaints-Company",
+    complaintsCustomer: "complaints-Customer"
 } as const
 //
 export const userRules = {

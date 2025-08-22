@@ -1,0 +1,47 @@
+import { type Request, type Response, type NextFunction } from "express";
+import { env, AppError, ObjectIDSchema } from "@spark/lib-shared"
+import jsonwebtoken from "jsonwebtoken";
+import _ from "lodash";
+import { z } from "zod/v4";
+import {RegionalAdminModel} from "@spark/lib-admin"
+
+export interface AuthRequest extends Request {
+  id?: unknown;
+
+}
+
+const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
+  const authorizationHeader = req.header("authorization");
+  if (!authorizationHeader?.startsWith("Bearer ")) {
+    next(new AppError("Access Denied. No token provided.", 401));
+    return;
+  }
+
+  try {
+    const token = authorizationHeader.split(" ")[1];
+
+    if (!token) {
+      return next(new AppError("Access Denied. No token provided.", 401));
+    }
+
+    const decoded = jsonwebtoken.verify(token, env.jwtPrivateKey);
+
+    const _id = z.object({ _id: ObjectIDSchema }).parse(decoded)
+
+    const isExist = await RegionalAdminModel.findById(_id);
+    if (!isExist) {
+      return next(new AppError("Regional admin is not found ", 404));
+    }
+    if(isExist.status =='blocked'){
+      return next(new AppError("You cannot access to this action", 401));
+    }
+
+    req.id = isExist._id;
+
+    next();
+  } catch (error: unknown) {
+    next(new AppError("Invalid Token", 400));
+  }
+};
+
+export default auth;

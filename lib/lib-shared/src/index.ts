@@ -16,6 +16,9 @@ export * from "./models/order.js";
 export * from "./models/post.js";
 export * from "./models/postsList.js";
 export * from "./models/product.js";
+export * from "./models/customer.js";
+export * from "./models/complaints_company.js";
+export * from "./models/complaints_customer.js";
 export * from "./models/user.js";
 // utils
 export * from "./utils/constants.js";

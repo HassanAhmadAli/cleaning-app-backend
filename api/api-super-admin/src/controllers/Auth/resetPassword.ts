@@ -16,7 +16,7 @@ export const resetPassword = async (req: AuthRequest, res: Response, next: NextF
   const data = resetPasswordSchema.parse(req.body);
   const admin = await SuperAdminModel.findById(id);
   if (!admin) {
-    return next(new AppError("admin is not found ", 404));
+    return next(new AppError("super-admin is not found ", 404));
   }
 
   if (!admin?.passwordResetVerified) {
