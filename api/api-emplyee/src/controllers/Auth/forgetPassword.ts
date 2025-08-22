@@ -1,0 +1,36 @@
+import { type Request, type Response, type NextFunction } from "express";
+
+import {
+  EmployeeModel,
+  EmplyeeInputSchema,
+  AppError,
+  sendingMail
+   } from "@spark/lib-shared"
+
+//zod schema
+const forgetPasswordSchema = EmplyeeInputSchema.pick({
+  email: true
+});
+export const forgetPassword = async (req: Request, res: Response, next: NextFunction) => {
+  const data = forgetPasswordSchema.parse(req.body);
+  const admin = await EmployeeModel.findOne({ email: data.email });
+  if (!admin) {
+    return next(new AppError("Employee is not found ", 404));
+  }
+  else {
+    const resetCode = Math.floor(100000 + Math.random() * 900000);
+    const info = await EmployeeModel.findOneAndUpdate({ email: data.email }, {
+      'verificationPin.pin': resetCode,
+      'verificationPin.expiresAt': Date.now() + 15 * 60 * 1000,
+    }, { new: true })
+    await sendingMail({
+      from: 'env.email',
+      to: data.email,
+      subject: "Verification Code to change password for CFY Store",
+      text: `please enter the following pin in the page to continue<br/>${resetCode}`,
+    });
+    res
+      .status(200)
+      .json({ status: 'Success', message: "A code has been sent", Time: info?.verificationPin?.expiresAt, code: resetCode });
+  }
+}

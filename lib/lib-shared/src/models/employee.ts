@@ -5,8 +5,26 @@ import { ModelNames } from "../utils/constants.js"
 
 export const EmployeeMongooseSchema = new mongoose.Schema(
     {
-        ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject)
-        // add more here
+        ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject),
+         companyId:{
+                    type:mongoose.SchemaTypes.ObjectId,
+                    ref:ModelNames.Company,
+                    required:true
+                },
+               statusAccount: {
+                  type: mongoose.SchemaTypes.String,
+                  default: "active",
+                   enum: ["active", "blocked"]
+             },
+               statusWork: {
+                  type: mongoose.SchemaTypes.String,
+                  default: "Available",
+                   enum: ["Available", "Busy","Unavailable"]
+             },
+              image: { type: mongoose.SchemaTypes.String, required:false },
+              passwordResetVerified: { type: mongoose.SchemaTypes.Boolean, required: false },
+        
+      
     } as const,
     {
         timestamps: true

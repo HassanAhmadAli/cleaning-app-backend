@@ -3,7 +3,7 @@ import { type AuthRequest } from "@/middleware/auth.middleware.js";
 import { CustomerModel} from "@spark/lib-shared"
 
 
- export const getCountCustomer =  async (req: AuthRequest,res: Response) => {
+ export const getCountCustomer =  async (_req: AuthRequest,res: Response) => {
     const count = await CustomerModel.countDocuments();
     res.status(200).json({
       state: "success",

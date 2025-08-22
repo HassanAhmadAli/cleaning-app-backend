@@ -3,7 +3,7 @@ import { type AuthRequest } from "@/middleware/auth.middleware.js";
 import { RegionModel} from '@spark/lib-admin';
 import { AppError } from "@spark/lib-shared"
 
- export const getRegion =  async (req: AuthRequest,res: Response,next:NextFunction) => {
+ export const getRegion =  async (_req: AuthRequest,res: Response,next:NextFunction) => {
 
    const data = await RegionModel.find({})
     if (data.length==0) {

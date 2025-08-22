@@ -1,0 +1,35 @@
+import { type Response, type NextFunction } from "express";
+import { type AuthRequest } from "@/middleware/auth.middleware.js";
+import {
+  EmployeeModel,
+  AppError,
+  hashPassword,
+  changePasswordSchema
+   } from "@spark/lib-shared"
+
+
+//zod schema
+export const resetPasswordSchema = changePasswordSchema.pick({
+  new_password: true,
+  passwordConfirm: true
+});
+export const resetPassword = async (req: AuthRequest, res: Response, next: NextFunction) => {
+  const id = req.id;
+  const data = resetPasswordSchema.parse(req.body);
+  const admin = await EmployeeModel.findById(id);
+  if (!admin) {
+    return next(new AppError("Employee is not found ", 404));
+  }
+
+  if (!admin?.passwordResetVerified) {
+    return next(new AppError("Reset code not verified", 404));
+  }
+  if (data.new_password !== data.passwordConfirm) {
+    return next(new AppError("Password Confirmation incorrect", 400));
+  }
+  await EmployeeModel.findByIdAndUpdate(id, {
+    password: await hashPassword({ rawPassword: data.new_password }), 'verificationPin.pin': null, 'verificationPin.expiresAt': null, passwordResetVerified: null
+  }, { new: true });
+  const token = admin.getJsonWebToken();
+  res.status(200).json({ success: true, message: "Password Changed Successfully", token: token });
+}
