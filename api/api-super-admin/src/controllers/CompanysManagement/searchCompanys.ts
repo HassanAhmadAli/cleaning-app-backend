@@ -32,6 +32,7 @@ import { CompanyModel} from '@spark/lib-shared';
         filter:query,
         page,
         limit,
+        populate:'Region'
     }) ;
     res.status(200).json({
       state: "success",

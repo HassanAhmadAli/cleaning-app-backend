@@ -14,6 +14,7 @@ import { CompanyModel} from '@spark/lib-shared';
         model:CompanyModel,
         page,
         limit,
+        populate:'Region'
 
     }) ;
     res.status(200).json({

@@ -6,6 +6,7 @@ import { getAllCompanys } from "@/controllers/CompanysManagement/getAllCompanys.
 import { searchCompanys } from "@/controllers/CompanysManagement/searchCompanys.js"
 import { getAdminCompany } from "@/controllers/CompanysManagement/getAdminCompany.js"
 import { getCountCompany } from "@/controllers/CompanysManagement/getCountCompany.js"
+import { getSuggestion } from "@/controllers/CompanysManagement/getSuggestion.js"
 
 import auth from "@/middleware/auth.middleware.js";
 
@@ -20,6 +21,6 @@ router.get("/getAllCompanys",auth,getAllCompanys);
 router.get("/searchCompanys",auth,searchCompanys);
 router.get("/getAdminCompany/:id",auth,getAdminCompany);
 router.get("/getNumberCompany",auth,getCountCompany);
-
+router.get("/getSuggestion",auth,getSuggestion);
 
 export { router as CompanyManagementrouter }

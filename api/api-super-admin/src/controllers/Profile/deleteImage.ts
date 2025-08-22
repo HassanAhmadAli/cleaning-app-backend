@@ -11,7 +11,7 @@ import { env, AppError } from "@spark/lib-shared"
 export const DeletImage = async (req: AuthRequest, res: Response, next: NextFunction) => {
   const id = req.id;
   const oldImage = await SuperAdminModel.findById(id);
-  if (oldImage?.image === null) {
+  if (!oldImage?.image) {
     return next(new AppError("image not found", 404));
   }
   const oldFilePath = path.join(env.SERVER_IMAGE_DIRECTORY, "/api/api-super-admin/public/uploads/" + oldImage?.image);
