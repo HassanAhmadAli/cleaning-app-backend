@@ -1,0 +1,41 @@
+import { type Response, type NextFunction } from "express";
+import { z } from "zod/v4";
+import { type AuthRequest } from "@/middleware/auth.middleware.js";
+import {
+  EmployeeModel,
+  AppError,
+   } from "@spark/lib-shared"
+
+//zod schema
+const RequestBodyParser = z.object({
+    resetCode: z.number().refine((val) => val.toString().length >= 6, {
+    message: "The resetCode must contain at least 6 digits"
+  })
+});
+
+export const verifyEmail = async (req: AuthRequest, res: Response, next: NextFunction) => {
+  const id = req.id;
+  const data = RequestBodyParser.parse(req.body);
+  const admin = await EmployeeModel.findOne({
+    _id:id,
+    'verificationPin.pin': data.resetCode,
+    'verificationPin.expiresAt': { $gt: Date.now() },
+  });
+
+
+  if (!admin) {
+    return next(new AppError("Reset code invalid or expired", 400));
+  }
+
+  
+  await admin.updateOne({email:admin.PendingEmail,'verificationPin.pin':null,'verificationPin.expiresAt':null})
+  admin.PendingEmail = undefined;
+  await admin.save()
+
+
+  res.status(200).json({
+    status: 'Success',
+    message: "Updated email successfully ",
+  
+  });
+}

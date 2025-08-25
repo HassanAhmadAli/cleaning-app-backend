@@ -14,7 +14,7 @@ export const CompanyAdminMongooseSchema = new mongoose.Schema(
        status: {
           type: mongoose.SchemaTypes.String,
           default: "active",
-           enum: ["active", "blocked"]
+          enum: ["active", "blocked"]
      },
       image: { type: mongoose.SchemaTypes.String, required:false },
 

@@ -27,9 +27,11 @@ export const resetPassword = async (req: AuthRequest, res: Response, next: NextF
   if (data.new_password !== data.passwordConfirm) {
     return next(new AppError("Password Confirmation incorrect", 400));
   }
-  await EmployeeModel.findByIdAndUpdate(id, {
-    password: await hashPassword({ rawPassword: data.new_password }), 'verificationPin.pin': null, 'verificationPin.expiresAt': null, passwordResetVerified: null
+    await EmployeeModel.findByIdAndUpdate(id, {
+    password: await hashPassword({ rawPassword: data.new_password }), 'verificationPin.pin': null, 'verificationPin.expiresAt': null
   }, { new: true });
+    admin.passwordResetVerified = undefined
+    await admin.save()
   const token = admin.getJsonWebToken();
-  res.status(200).json({ success: true, message: "Password Changed Successfully", token: token });
+  res.status(200).json({ status: "success", message: "Password Changed Successfully", token: token });
 }

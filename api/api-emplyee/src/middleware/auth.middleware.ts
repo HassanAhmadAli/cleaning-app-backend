@@ -33,13 +33,13 @@ const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
       return next(new AppError("Employee is not found ", 404));
     }
     if(isExist.statusAccount =='blocked'){
-      return next(new AppError("You cannot access to this action", 401));
+      return next(new AppError("You cannot access to this action", 403));
     }
 
     req.id = isExist._id;
 
     next();
-  } catch (error: unknown) {
+  } catch (error:unknown) {
     next(new AppError("Invalid Token", 400));
   }
 };

@@ -15,7 +15,14 @@ export const SuggestionMongooseSchema = new mongoose.Schema(
         description:{
             type:mongoose.SchemaTypes.String,
             required:true
+        },
+       status:{
+            type:mongoose.SchemaTypes.String,
+            enum:["pending","reviewed","approved","rejected"],
+            default:"pending"
         }
+
+
 
     } as const,
     {

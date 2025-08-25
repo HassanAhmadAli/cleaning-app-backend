@@ -16,16 +16,20 @@ export const LoginInputSchema = EmplyeeInputSchema.pick({
 export const login = async (req: Request, res: Response, next: NextFunction) => {
 
   const { email, password } = LoginInputSchema.parse(req.body);
-  const Regionadmin = await EmployeeModel.findOne({ email });
-  if (!Regionadmin) {
+  const employe = await EmployeeModel.findOne({ email });
+  if (!employe) {
     return next(new AppError(invalidLoginMessage, 409));
   }
   const validPassword = await comparePasswordWithHash(
-    { rawPassword: password, hashedPassword: Regionadmin.password }
+    { rawPassword: password, hashedPassword: employe.password }
   );
   if (!validPassword) {
     return next(new AppError(invalidLoginMessage, 409));
   }
-  const token = Regionadmin.getJsonWebToken()
+  if(employe.statusAccount == 'blocked'){
+       return next(new AppError("Your account is banned", 403));
+
+  }
+  const token = employe.getJsonWebToken()
   res.status(200).json({ state: "success", message: "Login successfully", token: token });
 }

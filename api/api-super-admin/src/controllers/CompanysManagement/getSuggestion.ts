@@ -14,7 +14,8 @@ import { SuggestionModel} from '@spark/lib-shared';
         model:SuggestionModel,
         page,
         limit,
-        populate:['suggestId','name catchPhrase Region']
+        populate:'suggestId',
+        selPopulate:'name catchPhrase commercialRegister Region'
 
     }) ;
     res.status(200).json({

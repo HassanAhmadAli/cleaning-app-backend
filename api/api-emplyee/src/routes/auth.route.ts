@@ -8,14 +8,14 @@ import { resetPassword } from "@/controllers/Auth/resetPassword.js"
 
 //middleware
 import auth from "@/middleware/auth.middleware.js"
-
+import verfily from "@/middleware/verfily.middleware.js"
 const router = express.Router();
 //routes
 router.post("/login", login);
 router.post("/forgetPassword", forgetPassword);
 router.post("/verifyPassResetCode", verifyPassResetCode);
 
-router.put("/resetPassword", auth, resetPassword);
+router.put("/resetPassword", verfily, resetPassword);
 
 router.get("/logout", auth, logout);
 

@@ -7,13 +7,14 @@ import { searchCompanys } from "@/controllers/CompanysManagement/searchCompanys.
 import { getAdminCompany } from "@/controllers/CompanysManagement/getAdminCompany.js"
 import { getCountCompany } from "@/controllers/CompanysManagement/getCountCompany.js"
 import { getSuggestion } from "@/controllers/CompanysManagement/getSuggestion.js"
-
+import { changeStatusSuggestion } from "@/controllers/CompanysManagement/changeStatusSuggestion.js"
 import auth from "@/middleware/auth.middleware.js";
 
 const router = express.Router();
 
 
 router.put("/changeStatusAdminCompany/:id",auth,changeStatusAdminCompany);
+router.put("/changeStatusSuggestion/:id",auth,changeStatusSuggestion);
 
 router.delete("/deleteCompany/:id",auth,deleteCompany);
 

@@ -22,6 +22,10 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
   if (!validPassword) {
     return next(new AppError(invalidLoginMessage, 409));
   }
+    if(Regionadmin.status == 'blocked'){
+       return next(new AppError("Your account is banned", 403));
+
+  }
   const token = Regionadmin.getJsonWebToken()
   res.status(200).json({ state: "success", message: "Login successfully", token: token });
 }

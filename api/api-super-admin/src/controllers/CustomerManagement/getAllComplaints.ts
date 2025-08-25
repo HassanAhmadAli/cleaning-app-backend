@@ -13,7 +13,8 @@ import { paginate } from "@/utils/paginate.js";
         model:complaintsCustomerModel,
         page,
         limit,
-        populate:['customerId company','name email name']
+        populate:'customerId company',
+        selPopulate:'name email name catchPhrase commercialRegister Region'
     }) ;
     res.status(200).json({
       state: "success",

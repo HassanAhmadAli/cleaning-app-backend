@@ -9,6 +9,7 @@ import { searchRegionalManger } from "@/controllers/RegionalManagersManagement/s
 import { getRegion } from "@/controllers/RegionalManagersManagement/getRegion.js"
 import { getCountManager } from "@/controllers/RegionalManagersManagement/getCountManager.js"
 import { updateRegionalManager } from "@/controllers/RegionalManagersManagement/updateRegionalManager.js"
+import { changeRegionStatus } from "@/controllers/RegionalManagersManagement/changeRegionStatus.js"
 import auth from "@/middleware/auth.middleware.js";
 
 const router = express.Router();
@@ -18,6 +19,7 @@ router.post("/addRegionalManager",auth,addRegionalManager);
 router.put("/updateRegionalManager/:id",auth,updateRegionalManager);
 router.put("/changeRegional/:id",auth,changeRegional);
 router.put("/changeStatusRegionalManager/:id",auth,changeStatusRegionalManager);
+router.put("/changeRegionStatus/:id",auth,changeRegionStatus);
 
 router.delete("/deleteRegionalManager/:id",auth,delRegionalManager);
 

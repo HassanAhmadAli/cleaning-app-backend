@@ -9,6 +9,7 @@ import cors from "cors";
 import helmet from "helmet"
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
+import path from "path";
 import { env, errorHandler } from "@spark/lib-shared";
 import bodyParser from "body-parser";
 import{Authrouter}from "./routes/auth.route.js"
@@ -30,6 +31,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(express.static(env.SERVER_PUBLIC_DIRECTORY));
+app.use(express.static(path.join(env.SERVER_IMAGE_DIRECTORY, "/api/api-emplyee/public/uploads/")))
 app.use(bodyParser.urlencoded({ extended: false }));
 
 //routes 

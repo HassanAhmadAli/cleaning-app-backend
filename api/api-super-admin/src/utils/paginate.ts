@@ -5,7 +5,8 @@ interface PaginationOptions {
   filter?:object
   page?: number;
   limit?: number;
-  populate?: string|string[];
+  populate?: string;
+  selPopulate?: string;
   sort?: string;
   select?:string|string[]
 }
@@ -16,10 +17,12 @@ export const paginate = async ({
   page = 1,
   limit = 10,
   populate,
+  selPopulate,
   sort = '-createdAt',
   select
 }: PaginationOptions) => {
   const skip = (page - 1) * limit;
+
 
   const query = model.find(filter).skip(skip).limit(limit).sort(sort);
   if(select){
@@ -27,7 +30,9 @@ export const paginate = async ({
   }
 
   if (populate) {
-    query.populate(populate);
+    selPopulate
+    ? query.populate(populate,selPopulate)
+    : query.populate(populate);
   }
 
   const [data, total] = await Promise.all([

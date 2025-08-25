@@ -5,6 +5,7 @@ export const ComplaintsCompanyInputSchema = z.object({
     customerId: ObjectIDSchema,
     title: z.string(),
     description: z.string(),
+    status:z.enum(["pending","in_progress","resolved","rejected"])
     
  
 } as const);

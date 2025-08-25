@@ -9,10 +9,12 @@ import { AppError } from "@spark/lib-shared"
     if (data.length==0) {
          return next(new AppError("Region not found ", 404));
     } 
+    const count = await RegionModel.countDocuments()
     res.status(200).json({
       state: "success",
       message: "fetch All Region successfully",
       Region:data,
+      RegionNumber:count
 
     });
   }

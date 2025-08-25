@@ -7,12 +7,14 @@ import { searchCustomers } from "@/controllers/CustomerManagement/searchCustomer
 import { getCustomerById } from "@/controllers/CustomerManagement/getCustomerById.js"
 import { getAllComplaints } from "@/controllers/CustomerManagement/getAllComplaints.js"
 import { getCountCustomer } from "@/controllers/CustomerManagement/getCountCustomer.js"
+import { changeStatusComplaints } from "@/controllers/CustomerManagement/changeStatusComplaints.js"
 import auth from "@/middleware/auth.middleware.js";
 
 const router = express.Router();
 
 
 router.put("/changeStatusCustomer/:id",auth,changeStatusCustomer);
+router.put("/changeStatusComplaints/:id",auth,changeStatusComplaints);
 
 router.delete("/deleteCustomer/:id",auth,deleteCustomer);
 

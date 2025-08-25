@@ -6,7 +6,7 @@ const Transporter = nodemailer.createTransport({
   service: "Yandex",
   auth: {
     user: env.email,
-    pass: env.emailpassword,
+    pass:env.emailpassword,
   },
 });
 export const sendingMail = async ({

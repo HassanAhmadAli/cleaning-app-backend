@@ -24,11 +24,13 @@ export const forgetPassword = async (req: Request, res: Response, next: NextFunc
     await sendingMail({
       from: 'env.email',
       to: data.email,
-      subject: "Verification Code to change password for CFY Store",
-      text: `please enter the following pin in the page to continue<br/>${resetCode}`,
+      subject: "Verification Code to reset password for CFY Store(valid for 15 min)",
+      text: `Hi ${info?.name},\nWe received a request to reset the password on your CFY Account. \n ${resetCode} \n Enter this code to complete the reset. \n Thanks for helping us keep your account secure.\n The CFY Team`,
     });
+    console.log(`code: ${resetCode}`);
+    
     res
       .status(200)
-      .json({ status: 'Success', message: "A code has been sent", Time: info?.verificationPin?.expiresAt, code: resetCode });
+      .json({ status: 'Success', message: "A code has been sent", Time: info?.verificationPin?.expiresAt});
   }
 }

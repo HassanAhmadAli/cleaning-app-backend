@@ -25,6 +25,11 @@ export const ComplaintsCustomerMongooseSchema = new mongoose.Schema(
             ref:ModelNames.Customer,
             required:true
         },
+        status:{
+            type:mongoose.SchemaTypes.String,
+            enum:["pending","in_progress","resolved","rejected"],
+            default:"pending"
+        }
 
 
     } as const,

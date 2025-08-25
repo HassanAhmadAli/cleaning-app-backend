@@ -20,6 +20,6 @@ export const ChangeStatus = z.object({
     
     res.status(200).json({ state: "success",
         message:"The Admin company has been successfully status changed ",
-        status:change?.status
+        data:change?.status
     });
   }
