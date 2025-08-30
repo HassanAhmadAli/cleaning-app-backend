@@ -8,12 +8,11 @@ import _ from "lodash";
 
 import { CloneSchemaFields, ModelNames } from "@spark/lib-shared";
 
-
 export const SuperAdminMongooseSchema = new mongoose.Schema(
     {
         ...(AdminMongooseSchema.obj as typeof AdminMongooseSchemaObject),
         // add more here
-        image: { type: mongoose.SchemaTypes.String, default: null },
+        image: { type: mongoose.SchemaTypes.String, required: false },
         passwordResetVerified: { type: mongoose.SchemaTypes.Boolean, required: false }
     } as const,
     {

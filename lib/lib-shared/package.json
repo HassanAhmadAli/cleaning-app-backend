@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "description": "",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "lint": "eslint --fix ."
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

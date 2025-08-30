@@ -6,7 +6,18 @@ import mongoose from "mongoose";
 export const CompanyAdminMongooseSchema = new mongoose.Schema(
     {
         ...(AdminMongooseSchema.obj as typeof AdminMongooseSchemaObject),
-        // add more here
+        companyId: {
+            type: mongoose.SchemaTypes.ObjectId,
+            ref: ModelNames.Company,
+            required: true
+        },
+        status: {
+            type: mongoose.SchemaTypes.String,
+            default: "active",
+            enum: ["active", "blocked"]
+        },
+        image: { type: mongoose.SchemaTypes.String, required: false },
+
     } as const,
     { timestamps: true } as const
 )
@@ -16,4 +27,4 @@ export type CompanyAdminDocFunctions = AdminDocFunctions & {
     // add function declarations here
 };
 export type CompanyAdminDoc = mongoose.InferSchemaType<typeof CompanyAdminMongooseSchema> & AdminDocFunctions;
-export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(ModelNames.Company, CompanyAdminMongooseSchema);
+export const CompanyAdminModel = mongoose.model<CompanyAdminDoc>(ModelNames.CompanyAdmin, CompanyAdminMongooseSchema);
