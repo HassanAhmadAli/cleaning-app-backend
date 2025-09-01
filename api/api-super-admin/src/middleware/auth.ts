@@ -1,7 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { env, AppError, ObjectIDSchema } from "@spark/lib-shared"
 import jsonwebtoken from "jsonwebtoken";
-import _ from "lodash";
 import { z } from "zod/v4";
 import { SuperAdminModel } from "@/models/super-admin.js";
 export interface AuthRequest extends Request {
