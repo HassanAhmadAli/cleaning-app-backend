@@ -18,23 +18,11 @@ const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
       return next(new AppError("Access Denied. No token provided.", 401));
     }
     const decoded = jsonwebtoken.verify(token, env.jwtPrivateKey);
-<<<<<<< HEAD:api/api-super-admin/src/middleware/auth.middleware.ts
-  
-    
-
-=======
->>>>>>> c0b9ac4d40b2ac85d9a0ae4d3a9100a378beefcb:api/api-super-admin/src/middleware/auth.ts
     const _id = z.object({ _id: ObjectIDSchema }).parse(decoded)
     const isExist = await SuperAdminModel.findById(_id);
     if (!isExist) {
       return next(new AppError("super-admin is not found ", 404));
     }
-<<<<<<< HEAD:api/api-super-admin/src/middleware/auth.middleware.ts
-    
-    
-
-=======
->>>>>>> c0b9ac4d40b2ac85d9a0ae4d3a9100a378beefcb:api/api-super-admin/src/middleware/auth.ts
     req.id = isExist._id;
     return next();
   } catch (error: unknown) {

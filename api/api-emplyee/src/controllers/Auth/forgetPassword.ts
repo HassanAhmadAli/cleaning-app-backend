@@ -3,7 +3,7 @@ import { type Request, type Response, type NextFunction } from "express";
 import { EmployeeModel, EmplyeeInputSchema, AppError, sendingMail, logger } from "@spark/lib-shared"
 
 //zod schema
-//todo: save the code that was sent
+
 //important: 
 const forgetPasswordSchema = EmplyeeInputSchema.pick({
   email: true

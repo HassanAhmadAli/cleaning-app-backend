@@ -15,7 +15,7 @@ router.post("/login", login);
 router.post("/forgetPassword", forgetPassword);
 router.post("/verifyPassResetCode", verifyPassResetCode);
 
-router.put("/resetPassword", auth, resetPassword);
+router.put("/resetPassword",resetPassword);
 
 router.get("/logout", auth, logout);
 

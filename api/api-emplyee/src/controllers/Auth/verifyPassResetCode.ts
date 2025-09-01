@@ -1,7 +1,7 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { z } from "zod/v4";
-import jsonwebtoken from "jsonwebtoken"
-import { EmployeeModel, AppError, env } from "@spark/lib-shared"
+
+import { EmployeeModel, AppError } from "@spark/lib-shared"
 
 //zod schema
 const RequestBodyParser = z.object({
@@ -22,10 +22,9 @@ if (admin == undefined) {
   }
   await admin.updateOne({ passwordResetVerified: true })
 
-  const token = jsonwebtoken.sign({ _id: admin._id }, env.jwtPrivateKey, { expiresIn: "20m" });
   res.status(200).json({
     status: 'Success',
     message: "Correct resetCode ",
-    token
+
   });
 }

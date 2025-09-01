@@ -1,5 +1,5 @@
 import {type Response} from "express"
-import { type AuthRequest } from "@/middleware/auth.middleware.js";
+import { type AuthRequest } from "@/middleware/auth.js";
 import { env } from "@spark/lib-shared";
 import jsonwebtoken from "jsonwebtoken"
 
