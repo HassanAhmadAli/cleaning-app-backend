@@ -5,9 +5,10 @@ import { logout } from "@/controllers/Auth/logout.js"
 import { forgetPassword } from "@/controllers/Auth/forgetPassword.js"
 import { verifyPassResetCode } from "@/controllers/Auth/verifyPassResetCode.js"
 import { resetPassword } from "@/controllers/Auth/resetPassword.js"
-import { auth } from "@/middleware/auth.js";
+
 
 //middleware
+import { auth } from "@/middleware/auth.js";
 
 const router = express.Router();
 //routes

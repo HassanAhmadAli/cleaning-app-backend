@@ -1,13 +1,16 @@
 import { type Response, type NextFunction } from "express";
-import { EmployeeModel, AppError, hashPassword, changePasswordSchema, ObjectIDSchema } from "@spark/lib-shared"
+import { EmployeeModel, AppError, hashPassword, changePasswordSchema } from "@spark/lib-shared"
 import type { AuthRequest } from "@/middleware/auth.js";
+import { z } from "zod/v4";
 
 //zod schema
 export const RequestBodyParser = changePasswordSchema.pick({
   new_password: true,
   passwordConfirm: true,
-  email:true
-});
+
+}).extend({
+  email: z.email()
+});;
 export const resetPassword = async (req: AuthRequest, res: Response, next: NextFunction) => {
 
   const data = RequestBodyParser.parse(req.body);

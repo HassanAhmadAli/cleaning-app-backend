@@ -15,8 +15,11 @@ export const CustomerMongooseSchema = new mongoose.Schema(
         status: {
             type: mongoose.SchemaTypes.String,
             default: "active",
-            enum: ["active", "blocked"]
+            enum: ["active", "blocked"],
         },
+        image: { type: mongoose.SchemaTypes.String, required: false },
+        passwordResetVerified:{ type: mongoose.SchemaTypes.Boolean, required: false },
+        PendingEmail: { type: mongoose.SchemaTypes.String, required: false, unique: true },
     } as const,
     {
         timestamps: true
@@ -28,3 +31,4 @@ export type CustomerDocFunctions = UserDocFunctions & {
 }
 export type CustomerDoc = mongoose.HydratedDocument<mongoose.InferSchemaType<typeof CustomerMongooseSchema>> & CustomerDocFunctions;
 export const CustomerModel = mongoose.model<CustomerDoc>(ModelNames.Customer, CustomerMongooseSchema);
+export * from "./customer.zod.js";
