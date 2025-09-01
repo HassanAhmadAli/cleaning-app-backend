@@ -1,4 +1,3 @@
-
 import express from "express";
 import type {
     Request,
@@ -16,6 +15,7 @@ import { Profilrouter } from "@/routes/profile.route.js"//RegionManagementrouter
 import { RegionManagementrouter } from "@/routes/regionManagement.route.js"
 import { CustomerManagementrouter } from "@/routes/customerManagement.route.js"
 import { CompanyManagementrouter } from "@/routes/companyManagement.route.js"
+import { RefreshTokenrouter } from "@/routes/RefreshToken.route.js"
 import path from "path";
 export const app = express();
 app.use(cors({
@@ -42,4 +42,5 @@ app.use('/api/Account', Profilrouter)
 app.use('/api/RegoinManagement', RegionManagementrouter)
 app.use('/api/CompanyManagement', CompanyManagementrouter)
 app.use('/api/CustomerManagement', CustomerManagementrouter)
+app.use('/api/RefreshToken', RefreshTokenrouter)
 app.use(errorHandler);

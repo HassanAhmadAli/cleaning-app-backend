@@ -1,7 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { env, AppError, ObjectIDSchema } from "@spark/lib-shared"
 import jsonwebtoken from "jsonwebtoken";
-import _ from "lodash";
 import { z } from "zod/v4";
 import { SuperAdminModel } from "@/models/super-admin.js";
 
@@ -25,6 +24,8 @@ const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
     }
 
     const decoded = jsonwebtoken.verify(token, env.jwtPrivateKey);
+  
+    
 
     const _id = z.object({ _id: ObjectIDSchema }).parse(decoded)
 
@@ -32,6 +33,8 @@ const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
     if (!isExist) {
       return next(new AppError("super-admin is not found ", 404));
     }
+    
+    
 
     req.id = isExist._id;
 
