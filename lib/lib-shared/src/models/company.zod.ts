@@ -7,5 +7,5 @@ export const companyInputSchema = z.object({
     industrialRegister: z.string(),
     descripttion: z.string(),
     address: z.string().optional(),
-    Region:ObjectIDSchema.optional()
+    Region: ObjectIDSchema.optional()
 } as const);

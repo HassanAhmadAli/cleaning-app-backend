@@ -5,7 +5,7 @@ import { logout } from "@/controllers/Auth/logout.js"
 import { forgetPassword } from "@/controllers/Auth/forgetPassword.js"
 import { verifyPassResetCode } from "@/controllers/Auth/verifyPassResetCode.js"
 import { resetPassword } from "@/controllers/Auth/resetPassword.js"
-import auth from "@/middleware/auth.middleware.js";
+import auth from "@/middleware/auth.js";
 
 const router = express.Router();
 
@@ -15,6 +15,5 @@ router.post("/verifyPassResetCode", verifyPassResetCode);
 
 router.put("/resetPassword", auth, resetPassword);
 router.get("/logout", auth, logout);
-
 
 export { router as Authrouter }

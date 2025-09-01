@@ -1,7 +1,7 @@
 import { type Response, type NextFunction } from "express";
-import { type AuthRequest } from "@/middleware/auth.middleware.js";
-import {RegionalAdminModel,changePasswordSchema} from "@spark/lib-admin"
-import { AppError, hashPassword } from "@spark/lib-shared"
+import { type AuthRequest } from "@/middleware/auth.js";
+import { RegionalAdminModel, changePasswordSchema } from "@spark/lib-admin"
+import { AppError, hashPassword, ObjectIDSchema } from "@spark/lib-shared"
 
 //zod schema
 export const resetPasswordSchema = changePasswordSchema.pick({
@@ -9,10 +9,10 @@ export const resetPasswordSchema = changePasswordSchema.pick({
   passwordConfirm: true
 });
 export const resetPassword = async (req: AuthRequest, res: Response, next: NextFunction) => {
-  const id = req.id;
+  const id = ObjectIDSchema.parse(req.id);
   const data = resetPasswordSchema.parse(req.body);
   const admin = await RegionalAdminModel.findById(id);
-  if (!admin) {
+  if (admin == undefined) {
     return next(new AppError("Regional-admin is not found ", 404));
   }
 
@@ -25,9 +25,9 @@ export const resetPassword = async (req: AuthRequest, res: Response, next: NextF
   await RegionalAdminModel.findByIdAndUpdate(id, {
     password: await hashPassword({ rawPassword: data.new_password }), 'verificationPin.pin': null, 'verificationPin.expiresAt': null
   }, { new: true });
-     
+
   admin.passwordResetVerified = undefined
-    await admin.save()
+  await admin.save()
   const token = admin.getJsonWebToken();
   res.status(200).json({ status: "success", message: "Password Changed Successfully", token: token });
 }

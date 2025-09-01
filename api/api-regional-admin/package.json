@@ -5,6 +5,7 @@
   "main": "src/server.ts",
   "type": "module",
   "scripts": {
+    "lint": "eslint --fix .",
     "dev": "cross-env NODE_ENV=development PORT=3008 pnpm tsx watch --include src/ src/server.ts"
   },
   "keywords": [],

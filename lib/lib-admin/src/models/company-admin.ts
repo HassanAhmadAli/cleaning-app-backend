@@ -6,17 +6,17 @@ import mongoose from "mongoose";
 export const CompanyAdminMongooseSchema = new mongoose.Schema(
     {
         ...(AdminMongooseSchema.obj as typeof AdminMongooseSchemaObject),
-        companyId:{
-            type:mongoose.SchemaTypes.ObjectId,
-            ref:ModelNames.Company,
-            required:true
+        companyId: {
+            type: mongoose.SchemaTypes.ObjectId,
+            ref: ModelNames.Company,
+            required: true
         },
-       status: {
-          type: mongoose.SchemaTypes.String,
-          default: "active",
-          enum: ["active", "blocked"]
-     },
-      image: { type: mongoose.SchemaTypes.String, required:false },
+        status: {
+            type: mongoose.SchemaTypes.String,
+            default: "active",
+            enum: ["active", "blocked"]
+        },
+        image: { type: mongoose.SchemaTypes.String, required: false },
 
     } as const,
     { timestamps: true } as const

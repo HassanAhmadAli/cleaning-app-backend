@@ -1,10 +1,11 @@
 import { type Request, type Response, type NextFunction } from "express";
 
-import { comparePasswordWithHash,
+import {
+  comparePasswordWithHash,
   EmployeeModel,
   EmplyeeInputSchema,
   AppError
-   } from "@spark/lib-shared"
+} from "@spark/lib-shared"
 const invalidLoginMessage = "Invalid Email Or Password";
 
 //zod schema
@@ -17,7 +18,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 
   const { email, password } = LoginInputSchema.parse(req.body);
   const employe = await EmployeeModel.findOne({ email });
-  if (!employe) {
+  if (employe == undefined) {
     return next(new AppError(invalidLoginMessage, 409));
   }
   const validPassword = await comparePasswordWithHash(
@@ -26,8 +27,8 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
   if (!validPassword) {
     return next(new AppError(invalidLoginMessage, 409));
   }
-  if(employe.statusAccount == 'blocked'){
-       return next(new AppError("Your account is banned", 403));
+  if (employe.statusAccount == 'blocked') {
+    return next(new AppError("Your account is banned", 403));
 
   }
   const token = employe.getJsonWebToken()

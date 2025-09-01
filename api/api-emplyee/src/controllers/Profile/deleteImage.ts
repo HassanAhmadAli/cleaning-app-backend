@@ -1,11 +1,11 @@
 import { type Response, type NextFunction } from "express";
-import { type AuthRequest } from "@/middleware/auth.middleware.js";
+import { type AuthRequest } from "@/middleware/auth.js";
 import path from "path";
-import deleteFile from "@/utils/deleteImage.js"
-import { env, AppError,EmployeeModel } from "@spark/lib-shared"
+import { deleteFile } from "@spark/lib-shared"
+import { env, AppError, EmployeeModel, ObjectIDSchema } from "@spark/lib-shared"
 
 export const DeletImage = async (req: AuthRequest, res: Response, next: NextFunction) => {
-  const id = req.id;
+  const id = ObjectIDSchema.parse(req.id);
   const oldImage = await EmployeeModel.findById(id);
   if (!oldImage?.image) {
     return next(new AppError("image not found", 404));
@@ -17,7 +17,5 @@ export const DeletImage = async (req: AuthRequest, res: Response, next: NextFunc
   res.status(200).json({
     state: "Success",
     message: "Deleted image successfully",
-
-
   });
 }

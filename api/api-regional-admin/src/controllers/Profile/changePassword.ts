@@ -1,8 +1,8 @@
 import { type Response, type NextFunction } from "express";
-import { type AuthRequest } from "@/middleware/auth.middleware.js";
+import { type AuthRequest } from "@/middleware/auth.js";
 import { z } from "zod/v4";
-import {RegionalAdminModel,RegionalAdminInputSchema} from "@spark/lib-admin"
-import { comparePasswordWithHash, AppError, hashPassword } from "@spark/lib-shared"
+import { RegionalAdminModel, RegionalAdminInputSchema } from "@spark/lib-admin"
+import { comparePasswordWithHash, AppError, hashPassword, ObjectIDSchema } from "@spark/lib-shared"
 
 export const RequstBodyParser = RegionalAdminInputSchema.pick({
   password: true,
@@ -11,12 +11,11 @@ export const RequstBodyParser = RegionalAdminInputSchema.pick({
   passwordConfirm: z.string().min(8),
 });
 
-
 export const changePassword = async (req: AuthRequest, res: Response, next: NextFunction) => {
-  const id = req.id;
+  const id = ObjectIDSchema.parse(req.id);
   const data = RequstBodyParser.parse(req.body);
   const isExist = await RegionalAdminModel.findById(id);
-  if (!isExist) {
+  if (isExist == undefined) {
     return next(new AppError("Regional-admin is not found ", 404));
   }
   const validPassword = await comparePasswordWithHash({
@@ -36,4 +35,5 @@ export const changePassword = async (req: AuthRequest, res: Response, next: Next
     message: "Updated password successfully",
 
   });
+  return;
 }

@@ -11,24 +11,24 @@ import { updateCompany } from "@/controllers/CompanysManagement/updateCompany.js
 import { updateCompanyAdmin } from "@/controllers/CompanysManagement/updateCompanyAdmin.js"
 import { changeStatusComplaints } from "@/controllers/CompanysManagement/changeStatusComplaints.js"
 
-import auth from "@/middleware/auth.middleware.js";
+import auth from "@/middleware/auth.js";
+import { upload } from "@spark/lib-shared";
 
-//utils
- import upload from "@/utils/multer.js";
+
 
 const router = express.Router();
 
-router.post("/addCompanyAdmin",auth,upload.single("catchPhrase"),addCompanyAdmin);
+router.post("/addCompanyAdmin", auth, upload.single("catchPhrase"), addCompanyAdmin);
 
-router.put("/changeStatusAdminCompany/:id",auth,changeStatusAdminCompany);
-router.put("/updateCompany/:id",auth,upload.single("catchPhrase"),updateCompany);
-router.put("/updateCompanyAdmin/:id",auth,updateCompanyAdmin);
-router.put("/changeStatusComplaints/:id",auth,changeStatusComplaints);
+router.put("/changeStatusAdminCompany/:id", auth, changeStatusAdminCompany);
+router.put("/updateCompany/:id", auth, upload.single("catchPhrase"), updateCompany);
+router.put("/updateCompanyAdmin/:id", auth, updateCompanyAdmin);
+router.put("/changeStatusComplaints/:id", auth, changeStatusComplaints);
 
-router.get("/getMyCompanys",auth,getMyCompanys);
-router.get("/searchCompanys",auth,searchCompanys);
-router.get("/getAdminCompany/:id",auth,getAdminCompany);
-router.get("/getNumberCompany",auth,getCountCompany);
-router.get("/getAllComplaints",auth,getAllComplaints);
+router.get("/getMyCompanys", auth, getMyCompanys);
+router.get("/searchCompanys", auth, searchCompanys);
+router.get("/getAdminCompany/:id", auth, getAdminCompany);
+router.get("/getNumberCompany", auth, getCountCompany);
+router.get("/getAllComplaints", auth, getAllComplaints);
 
 export { router as CompanyManagementrouter }

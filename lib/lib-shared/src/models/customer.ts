@@ -13,10 +13,10 @@ export const CustomerMongooseSchema = new mongoose.Schema(
     {
         ...(UserMongooseSchema.obj as typeof UserMongooseSchemaObject),
         status: {
-              type: mongoose.SchemaTypes.String,
-              default: "active",
-              enum: ["active", "blocked"]
-            },
+            type: mongoose.SchemaTypes.String,
+            default: "active",
+            enum: ["active", "blocked"]
+        },
     } as const,
     {
         timestamps: true

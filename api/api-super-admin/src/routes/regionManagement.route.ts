@@ -10,24 +10,21 @@ import { getRegion } from "@/controllers/RegionalManagersManagement/getRegion.js
 import { getCountManager } from "@/controllers/RegionalManagersManagement/getCountManager.js"
 import { updateRegionalManager } from "@/controllers/RegionalManagersManagement/updateRegionalManager.js"
 import { changeRegionStatus } from "@/controllers/RegionalManagersManagement/changeRegionStatus.js"
-import auth from "@/middleware/auth.middleware.js";
+import auth from "@/middleware/auth.js";
 
 const router = express.Router();
 
-router.post("/addRegionalManager",auth,addRegionalManager);
+router.post("/addRegionalManager", auth, addRegionalManager);
 
-router.put("/updateRegionalManager/:id",auth,updateRegionalManager);
-router.put("/changeRegional/:id",auth,changeRegional);
-router.put("/changeStatusRegionalManager/:id",auth,changeStatusRegionalManager);
-router.put("/changeRegionStatus/:id",auth,changeRegionStatus);
-
-router.delete("/deleteRegionalManager/:id",auth,delRegionalManager);
-
-router.get("/getAllRegionalManger",auth,getAllRegionalManger);
-router.get("/getRegionalManagerById/:id",auth,getRegionalManagerById);
-router.get("/SearchRegionalManager",auth,searchRegionalManger);
-router.get("/getAllRegion",auth,getRegion);
-router.get("/getNumberManager",auth,getCountManager);
-
+router.put("/updateRegionalManager/:id", auth, updateRegionalManager);
+router.put("/changeRegional/:id", auth, changeRegional);
+router.put("/changeStatusRegionalManager/:id", auth, changeStatusRegionalManager);
+router.put("/changeRegionStatus/:id", auth, changeRegionStatus);
+router.delete("/deleteRegionalManager/:id", auth, delRegionalManager);
+router.get("/getAllRegionalManger", auth, getAllRegionalManger);
+router.get("/getRegionalManagerById/:id", auth, getRegionalManagerById);
+router.get("/SearchRegionalManager", auth, searchRegionalManger);
+router.get("/getAllRegion", auth, getRegion);
+router.get("/getNumberManager", auth, getCountManager);
 
 export { router as RegionManagementrouter }

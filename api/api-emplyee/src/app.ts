@@ -1,10 +1,5 @@
-
 import express from "express";
-import type {
-    Request,
-    Response,
-    NextFunction,
-} from "express";
+import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import helmet from "helmet"
 import morgan from "morgan";
@@ -12,8 +7,8 @@ import cookieParser from "cookie-parser";
 import path from "path";
 import { env, errorHandler } from "@spark/lib-shared";
 import bodyParser from "body-parser";
-import{Authrouter}from "./routes/auth.route.js"
-import{Profilrouter}from "./routes/profile.route.js"
+import { Authrouter } from "./routes/auth.route.js"
+import { Profilrouter } from "./routes/profile.route.js"
 export const app = express();
 app.use(cors({
     origin: /^.*/

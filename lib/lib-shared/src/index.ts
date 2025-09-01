@@ -21,6 +21,11 @@ export * from "./models/suggestion.js";
 export * from "./models/complaints_company.js";
 export * from "./models/complaints_customer.js";
 export * from "./models/user.js";
+export * from "./models/file-schema.zod.js";
+export * from "./utils/delete_file.js";
 // utils
 export * from "./utils/constants.js";
+export * from "./utils/multer.js"
+export * from "./utils/paginate.js"
+
 export type * from "./types/index.js";

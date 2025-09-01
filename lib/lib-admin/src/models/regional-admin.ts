@@ -12,7 +12,7 @@ export const RegionalAdminMongooseSchema = new mongoose.Schema(
       default: "active",
       enum: ["active", "blocked"]
     },
-    image: { type: mongoose.SchemaTypes.String,required:false },
+    image: { type: mongoose.SchemaTypes.String, required: false },
     passwordResetVerified: { type: mongoose.SchemaTypes.Boolean, required: false },
     Region: { type: mongoose.SchemaTypes.ObjectId, ref: 'Region', required: true }
   } as const,
