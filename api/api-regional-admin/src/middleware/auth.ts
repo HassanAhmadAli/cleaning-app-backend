@@ -31,7 +31,7 @@ const auth = async (req: AuthRequest, _res: Response, next: NextFunction) => {
     return next();
   } catch (error: unknown) {
     if (error instanceof jsonwebtoken.TokenExpiredError) {
-      next(new AppError("Reset expired Token. Please request a new code", 400));
+      next(new AppError("Reset expired Token", 400));
     }
     return next(new AppError("Invalid Token", 400));
   }
