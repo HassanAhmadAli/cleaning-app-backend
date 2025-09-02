@@ -1,4 +1,3 @@
-
 import express from "express";
 import type {
     Request,
@@ -13,6 +12,7 @@ import { env, errorHandler } from "@spark/lib-shared";
 import bodyParser from "body-parser";
 import { Authrouter } from "./routes/auth.route.js"
 import { Profilrouter } from "./routes/profile.route.js"
+import path from "path"
 
 export const app = express();
 app.use(cors({
@@ -31,6 +31,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(express.static(env.SERVER_PUBLIC_DIRECTORY));
+app.use(express.static(path.join(env.SERVER_IMAGE_DIRECTORY, "/api/api-customer/public/uploads/")))
 app.use(bodyParser.urlencoded({ extended: false }));
 
 //routes 
