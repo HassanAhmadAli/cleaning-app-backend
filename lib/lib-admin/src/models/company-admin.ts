@@ -17,6 +17,7 @@ export const CompanyAdminMongooseSchema = new mongoose.Schema(
             enum: ["active", "blocked"]
         },
         image: { type: mongoose.SchemaTypes.String, required: false },
+        passwordResetVerified: { type: mongoose.SchemaTypes.Boolean, required: false },        
 
     } as const,
     { timestamps: true } as const
