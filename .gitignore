@@ -5,4 +5,5 @@
 **/log.txt
 **/.env
 pnpm-lock.yaml
+package-lock.json
 **/tsconfig.tsbuildinfo

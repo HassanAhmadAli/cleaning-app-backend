@@ -8,6 +8,4 @@ const router = express.Router();
 
 router.get("/createRefreshToken",auth,createRefreshToken);
 
-
-
 export { router as RefreshTokenrouter }
