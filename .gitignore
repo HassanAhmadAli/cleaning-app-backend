@@ -1,5 +1,7 @@
 **/node_modules/
-**/public/
+*/public/uploads/*
+
+!/public/uploads/
 **/dist/
 **/coverage/
 **/log.txt
