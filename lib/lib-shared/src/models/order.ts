@@ -2,13 +2,25 @@ import mongoose from "mongoose";
 import { ModelNames } from "../utils/constants.js";
 
 const orderUnitSchema = new mongoose.Schema({
-    typeOfPiece: { type: String, required: true },
-    typeOfService: { type: String, required: true },
-    number: { type: Number, required: true },
+    service: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: ModelNames.Service
+    },
+    numberOfHours: { type: Number, required: true },
+    numberOfWorkders: { type: Number, required: true },
 });
 
 const orderSchema = new mongoose.Schema({
-    customerName: { type: String, required: true },
+    customer: {
+        type: mongoose.Types.ObjectId,
+        ref: ModelNames.Customer,
+        required: true
+    },
+    status: {
+        enum: ["Active", "Pending", "Failed"],
+        required: true,
+    },
     orderUnits: [orderUnitSchema],
     customerAddress: { type: String, required: true },
     totalPrice: { type: Number, required: true },
