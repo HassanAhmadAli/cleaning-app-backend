@@ -20,6 +20,7 @@ export * from "./models/customer.js";
 export * from "./models/suggestion.js";
 export * from "./models/complaints_company.js";
 export * from "./models/complaints_customer.js";
+export * from "./models/bunch.js";
 export * from "./models/user.js";
 export * from "./models/file-schema.zod.js";
 export * from "./utils/delete_file.js";

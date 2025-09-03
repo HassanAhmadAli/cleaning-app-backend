@@ -19,7 +19,7 @@ export const CustomerMongooseSchema = new mongoose.Schema(
         },
         image: { type: mongoose.SchemaTypes.String, required: false },
         passwordResetVerified:{ type: mongoose.SchemaTypes.Boolean, required: false },
-        PendingEmail: { type: mongoose.SchemaTypes.String, required: false, unique: true },
+        PendingEmail: { type: mongoose.SchemaTypes.String,required:false },
     } as const,
     {
         timestamps: true
