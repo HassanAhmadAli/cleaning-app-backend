@@ -36,3 +36,12 @@ export const TestMode = {
     Server: "Server",
     Offline: "Offline",
 } as const;
+export const ServiceTypes = {
+    HOME_CLEAN: 'home_clean',
+    CAR_CLEAN: 'car_clean',
+    CARPET_CLEAN: 'carpet_clean',
+} as const;
+
+export const VehicleTypes = ['sedan', 'suv', 'truck', 'van', 'motorcycle'] as const;
+export const CarpetTypes = ['wool', 'synthetic', 'oriental', 'area_rugs', 'upholstery'] as const;
+export const cleaningTypeDiscriminator = "cleaningType";
