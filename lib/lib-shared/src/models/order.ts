@@ -17,6 +17,10 @@ const orderSchema = new mongoose.Schema({
         ref: ModelNames.Customer,
         required: true
     },
+    status: {
+        enum: ["Active", "Pending", "Failed"],
+        required: true,
+    },
     orderUnits: [orderUnitSchema],
     customerAddress: { type: String, required: true },
     totalPrice: { type: Number, required: true },
