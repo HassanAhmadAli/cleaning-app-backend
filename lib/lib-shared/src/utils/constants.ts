@@ -12,7 +12,8 @@ export const ModelNames = {
     Order: "Order",
     Suggestion: "Suggestion",
     complaintsCompany: "complaints-Company",
-    complaintsCustomer: "complaints-Customer"
+    complaintsCustomer: "complaints-Customer",
+    Bunch: "Bunch"
 } as const
 //
 export const userRules = {

@@ -27,6 +27,7 @@ export const verifyEmail = async (req: AuthRequest, res: Response, next: NextFun
   admin.PendingEmail = undefined;
   await admin.save()
 
+
   res.status(200).json({
     status: 'Success',
     message: "Updated email successfully ",
