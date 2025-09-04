@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import { ModelNames } from "../utils/constants.js";
 
+
 const orderUnitSchema = new mongoose.Schema({
     service: {
         type: mongoose.Types.ObjectId,
@@ -18,6 +19,7 @@ const orderSchema = new mongoose.Schema({
         required: true
     },
     status: {
+        type: mongoose.SchemaTypes.String,
         enum: ["Active", "Pending", "Failed"],
     },
     orderUnits: [orderUnitSchema],
