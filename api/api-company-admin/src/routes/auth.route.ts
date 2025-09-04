@@ -16,8 +16,8 @@ const router = express.Router();
 router.post("/login", login);
 router.post("/forgetPassword", forgetPassword);
 router.post("/verifyPassResetCode", verifyPassResetCode);
-router.put("/resetPassword",resetPassword);
+router.put("/resetPassword", resetPassword);
 
 router.get("/logout", auth, logout);
 
-export { router as Authrouter }
+export { router as AuthRoute }
