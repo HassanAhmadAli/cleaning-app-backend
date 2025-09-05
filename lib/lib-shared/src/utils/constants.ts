@@ -15,7 +15,7 @@ export const ModelNames = {
     complaintsCustomer: "complaints-Customer",
     Bunch: "Bunch",
     Service: "Service",
-
+    servicesCompany: "servicesCompany"
 } as const
 //
 export const userRules = {
@@ -42,6 +42,8 @@ export const ServiceTypes = {
     HOME_CLEAN: 'home_clean',
     CAR_CLEAN: 'car_clean',
     CARPET_CLEAN: 'carpet_clean',
+    BUILDING_CLEAN:'building_clean',
+    OFFICE_CLEAN:'office_clean'
 } as const;
 
 export const VehicleTypes = ['sedan', 'suv', 'truck', 'van', 'motorcycle'] as const;

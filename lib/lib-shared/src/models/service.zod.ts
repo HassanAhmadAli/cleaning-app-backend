@@ -1,5 +1,4 @@
 import { z } from 'zod/v4';
-import mongoose from 'mongoose';
 import { CarpetTypes, cleaningTypeDiscriminator, ServiceTypes, VehicleTypes } from '../utils/constants.js';
 import { geoInputSchema } from './geo.zod.js';
 import { ObjectIDSchema } from '../utils/zod.js';
