@@ -1,15 +1,15 @@
 import mongoose from "mongoose";
-import { CarpetTypes, cleaningTypeDiscriminator, ModelNames, ServiceTypes, VehicleTypes } from "../utils/constants.js";
+import { CarpetTypes, cleaningTypeDiscriminator, ModelNames, ServiceTypes, ServiceTypesArray, VehicleTypes, type ServiceType } from "../utils/constants.js";
 import { geoMongooseSchema } from "./geo.js";
 
-export const ServiceMongooseSchema = new mongoose.Schema({
+export const BaseServiceMongooseSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true
     },
     category: {
         type: String,
-        enum: Object.values(ServiceTypes),
+        enum: ServiceTypesArray,
         required: true
     },
     pricePerManHour: {
@@ -29,7 +29,7 @@ export const ServiceMongooseSchema = new mongoose.Schema({
     discriminatorKey: cleaningTypeDiscriminator
 });
 
-export const ServiceModel = mongoose.model(ModelNames.Service, ServiceMongooseSchema);
+export const ServiceModel = mongoose.model(ModelNames.Service, BaseServiceMongooseSchema);
 
 const HomeCleanSchema = new mongoose.Schema({
     roomCount: {
@@ -95,3 +95,17 @@ const CarpetCleanSchema = new mongoose.Schema({
 export const HomeCleanModel = ServiceModel.discriminator(ServiceTypes.HOME_CLEAN, HomeCleanSchema);
 export const CarCleanModel = ServiceModel.discriminator(ServiceTypes.CAR_CLEAN, CarCleanSchema);
 export const CarpetCleanModel = ServiceModel.discriminator(ServiceTypes.CARPET_CLEAN, CarpetCleanSchema);
+
+export const getServiceModel = (category: ServiceType): typeof ServiceModel => {
+    switch (category) {
+        case ServiceTypes.HOME_CLEAN:
+            return HomeCleanModel as any;
+        case ServiceTypes.CAR_CLEAN:
+            return CarCleanModel as any;
+        case ServiceTypes.CARPET_CLEAN:
+            return CarpetCleanModel as any;
+        default:
+            return ServiceModel as any;
+    }
+}
+export * from "./service.zod.js";

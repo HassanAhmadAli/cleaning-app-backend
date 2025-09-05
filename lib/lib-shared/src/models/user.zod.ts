@@ -1,7 +1,8 @@
 import { z } from "zod/v4"
-import { PasswordString } from "../utils/zod.js";
+import { ObjectIDSchema, PasswordString } from "../utils/zod.js";
 
 export const UserInputSchema = z.object({
+    _id: ObjectIDSchema.optional(),
     name: z.string().min(3),
     email: z.email(),
     password: PasswordString,

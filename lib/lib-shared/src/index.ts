@@ -3,7 +3,6 @@ export * from "./utils/errors.js";
 export * from "./utils/logger.js";
 export * from "./middleware/errorHandler.js";
 export * from "./utils/zod.js";
-export * from "./utils/zod-frontend.js";
 export * from "./lib/nodemailer.js";
 export * from "./lib/mongoose.js";
 // models
@@ -23,6 +22,7 @@ export * from "./models/complaints_customer.js";
 export * from "./models/bunch.js";
 
 export * from "./models/user.js";
+export * from "./models/service.js";
 export * from "./models/file-schema.zod.js";
 export * from "./utils/delete_file.js";
 // utils

@@ -45,7 +45,8 @@ export const ServiceTypes = {
     BUILDING_CLEAN:'building_clean',
     OFFICE_CLEAN:'office_clean'
 } as const;
-
+export const ServiceTypesArray = Object.values(ServiceTypes);
+export type ServiceType = typeof ServiceTypes[keyof typeof ServiceTypes];
 export const VehicleTypes = ['sedan', 'suv', 'truck', 'van', 'motorcycle'] as const;
 export const CarpetTypes = ['wool', 'synthetic', 'oriental', 'area_rugs', 'upholstery'] as const;
 export const cleaningTypeDiscriminator = "cleaningType";

@@ -21,7 +21,6 @@ const orderSchema = new mongoose.Schema({
     status: {
         type: mongoose.SchemaTypes.String,
         enum: ["Active", "Pending", "Failed"],
-        required: true,
     },
     orderUnits: [orderUnitSchema],
     customerAddress: { type: String, required: true },
