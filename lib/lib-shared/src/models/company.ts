@@ -7,6 +7,8 @@ export const companyMongooseSchema = new mongoose.Schema({
   industrialRegister: { type: String, required: true, unique: true },
   descripttion: { type: String, required: true },
   address: { type: String, required: false },
+  openTime: { type: String, required: false },
+  closedTime: { type: String, required: false },
   Region: { type: mongoose.SchemaTypes.ObjectId, ref: 'Region', required: true }
 });
 export type CompanyDoc = mongoose.HydratedDocument<mongoose.InferSchemaType<typeof companyMongooseSchema>>;

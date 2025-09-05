@@ -16,6 +16,7 @@ import { Profilrouter } from "./routes/profile.route.js";
 import { CompanysMangementroute } from "./routes/companysMangement.route.js"
 import { EmployeeManagementroute } from "./routes/employeeManagement.route.js"
 import { Bunchrouter } from "./routes/bunch.route.js"
+import { ServiceCompanyRoute } from "./routes/serviceCompany.route.js"
 import { RefreshTokenrouter } from "./routes/RefreshToken.route.js"
 
 import path from "path"
@@ -45,5 +46,6 @@ app.use('/api/Account', Profilrouter)
 app.use('/api/CompanyMangement', CompanysMangementroute)
 app.use('/api/EmployeeMangement', EmployeeManagementroute)
 app.use('/api/Bunch', Bunchrouter)
+app.use('/api/Services', ServiceCompanyRoute)
 app.use('/api/RefreshToken', RefreshTokenrouter)
 app.use(errorHandler);

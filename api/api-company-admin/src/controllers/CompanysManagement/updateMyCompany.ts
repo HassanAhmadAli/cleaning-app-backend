@@ -13,6 +13,8 @@ const RequestBodyParser = companyInputSchema.pick({
         industrialRegister: true,
         descripttion:true,
         address: true,
+        openTime:true,
+        closedTime:true
 }).partial();
 
 export const updateMyCompany = async (req: AuthRequest, res: Response, next: NextFunction) => {
@@ -39,7 +41,9 @@ export const updateMyCompany = async (req: AuthRequest, res: Response, next: Nex
         commercialRegister: data.commercialRegister,
         industrialRegister: data.industrialRegister,
         address: data.address,
-        descripttion: data.descripttion
+        descripttion: data.descripttion,
+        openTime:data.openTime,
+        closedTime:data.closedTime
 
     }, { new: true })
 

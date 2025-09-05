@@ -12,6 +12,7 @@ import { env, errorHandler } from "@spark/lib-shared";
 import bodyParser from "body-parser";
 import { Authrouter } from "./routes/auth.route.js"
 import { Profilrouter } from "./routes/profile.route.js"
+import { Orderrouter } from "./routes/order.route.js"
 import path from "path"
 
 export const app = express();
@@ -37,5 +38,6 @@ app.use(bodyParser.urlencoded({ extended: false }));
 //routes 
 app.use('/api/Auth', Authrouter)
 app.use('/api/Account', Profilrouter)
+app.use('/api/Order', Orderrouter)
 app.use(errorHandler);
 
