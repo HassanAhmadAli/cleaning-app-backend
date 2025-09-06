@@ -21,6 +21,8 @@ export * from "./models/complaints_company.js";
 export * from "./models/complaints_customer.js";
 export * from "./models/bunch.js";
 export * from "./models/serviceCompany.js";
+export * from "./models/order-employe.js";
+
 export * from "./models/user.js";
 export * from "./models/service.js";
 export * from "./models/file-schema.zod.js";

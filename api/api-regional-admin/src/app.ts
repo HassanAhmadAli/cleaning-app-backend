@@ -15,6 +15,7 @@ import { Authrouter } from "./routes/auth.route.js"
 import { Profilrouter } from "./routes/profile.route.js"
 import { CompanyManagementrouter } from "./routes/companysManagement.route.js"
 import { RefreshTokenrouter } from "@/routes/RefreshToken.route.js"
+import { Bookedrouter } from "@/routes/booked.route.js"
 import path from "path";
 
 export const app = express();
@@ -42,4 +43,5 @@ app.use('/api/Auth', Authrouter)
 app.use('/api/Account', Profilrouter)
 app.use('/api/CompanyManagement', CompanyManagementrouter)
 app.use('/api/RefreshToken', RefreshTokenrouter)
+app.use('/api/Booked', Bookedrouter)
 app.use(errorHandler);

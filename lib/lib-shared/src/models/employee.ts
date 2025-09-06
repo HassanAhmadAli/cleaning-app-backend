@@ -24,6 +24,7 @@ export const EmployeeMongooseSchema = new mongoose.Schema(
         image: { type: mongoose.SchemaTypes.String, required: false },
         passwordResetVerified: { type: mongoose.SchemaTypes.Boolean, required: false },
         PendingEmail: { type: mongoose.SchemaTypes.String,required:false },
+        TokenFer: { type: mongoose.SchemaTypes.String,default:null },
 
 
     } as const,

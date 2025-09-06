@@ -1,10 +1,11 @@
 import { type Request, type Response, type NextFunction } from "express";
-
+import { z } from "zod/v4"
 import {
   comparePasswordWithHash,
   EmployeeModel,
   EmplyeeInputSchema,
-  AppError
+  AppError,
+
 } from "@spark/lib-shared"
 const invalidLoginMessage = "Invalid Email Or Password";
 
@@ -12,11 +13,13 @@ const invalidLoginMessage = "Invalid Email Or Password";
 export const LoginInputSchema = EmplyeeInputSchema.pick({
   email: true,
   password: true,
+}).extend({
+  tokenFer:z.string()
 });
 
 export const login = async (req: Request, res: Response, next: NextFunction) => {
 
-  const { email, password } = LoginInputSchema.parse(req.body);
+  const { email, password,tokenFer } = LoginInputSchema.parse(req.body);
  
  
   const employe = await EmployeeModel.findOne({ email });
@@ -39,7 +42,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 
   }
   const token = employe.getJsonWebToken()
-
+  await EmployeeModel.findOneAndUpdate({email:email},{TokenFer:tokenFer},{new:true})
   
   res.status(200).json({ state: "success", message: "Login successfully", token: token });
 }

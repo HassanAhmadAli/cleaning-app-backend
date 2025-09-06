@@ -18,6 +18,7 @@ import { EmployeeManagementroute } from "./routes/employeeManagement.route.js"
 import { Bunchrouter } from "./routes/bunch.route.js"
 import { ServiceCompanyRoute } from "./routes/serviceCompany.route.js"
 import { RefreshTokenrouter } from "./routes/RefreshToken.route.js"
+import { BookedRoute } from "./routes/booked.route.js"
 
 import path from "path"
 export const app = express();
@@ -48,4 +49,5 @@ app.use('/api/EmployeeMangement', EmployeeManagementroute)
 app.use('/api/Bunch', Bunchrouter)
 app.use('/api/Services', ServiceCompanyRoute)
 app.use('/api/RefreshToken', RefreshTokenrouter)
+app.use('/api/Booked', BookedRoute)
 app.use(errorHandler);
