@@ -4,7 +4,7 @@ import path from "path";
 
 
 const serviceAccountPath = path.resolve(
-  "./src/config/e-clean-90f83-firebase-adminsdk-fbsvc-1f1fd2f3db.json"
+  "./src/config/e-clean-4bbfc-firebase-adminsdk-fbsvc-96636c5e4d.json"
 );
 
 

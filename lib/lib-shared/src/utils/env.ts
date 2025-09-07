@@ -41,8 +41,8 @@ export const envSchema = z
         return port;
       }),
 
-    email: z.email().optional(),
-    emailpassword: z.string().default(""),
+    email: z.email().default("hassan.ali.36900@yandex.com"),
+    emailpassword: z.string().default("rudkuhjerwkmlzzk"),
     SERVER_PUBLIC_DIRECTORY: z
       .string()
       .optional()

@@ -1,6 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import { SuperAdminModel, SuperAdminInputSchema } from "@/models/super-admin.js";
-import { AppError, sendingMail } from "@spark/lib-shared"
+import { AppError, sendingMail,env } from "@spark/lib-shared"
 import { logger } from "@spark/lib-shared"
 //zod schema
 const RequestBodyParser = SuperAdminInputSchema.pick({
@@ -19,7 +19,7 @@ if (admin == undefined) {
       'verificationPin.expiresAt': Date.now() + 15 * 60 * 1000,
     }, { new: true })
     await sendingMail({
-      from: 'env.email',
+      from: env.email,
       to: data.email,
       subject: "Verification Code to reset password for CFY Store(valid for 15 min)",
       text: `Hi ${info?.name},\nWe received a request to reset the password on your CFY Account. \n ${resetCode} \n Enter this code to complete the reset. \n Thanks for helping us keep your account secure.\n The CFY Team`,

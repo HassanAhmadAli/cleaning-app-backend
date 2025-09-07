@@ -1,6 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 
-import { EmployeeModel, EmplyeeInputSchema, AppError, sendingMail, logger } from "@spark/lib-shared"
+import { EmployeeModel, EmplyeeInputSchema, AppError, sendingMail, logger,env } from "@spark/lib-shared"
 
 //zod schema
 //todo: save the code that was sent
@@ -21,7 +21,7 @@ if (admin == undefined) {
   }, { new: true })
 
   await sendingMail({
-    from: 'env.email',
+    from: env.email,
     to: data.email,
     subject: "Verification Code to reset password for CFY Store(valid for 15 min)",
     text: `Hi ${info?.name},\nWe received a request to reset the password on your CFY Account. \n ${resetCode} \n Enter this code to complete the reset. \n Thanks for helping us keep your account secure.\n The CFY Team`,
