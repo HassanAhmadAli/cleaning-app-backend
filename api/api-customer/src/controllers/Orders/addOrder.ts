@@ -5,7 +5,8 @@ import {  ServicesCompanyModel,Order,OrderSchema,AppError,BunchModel} from "@spa
 
 //zod schema
 const addOrderSchema = OrderSchema.pick({
-      customerAddress:true,
+      lat:true,
+      lng:true,
       numberOfHours:true,
       numberOfWorkders:true,
       vehicleTypes: true,
@@ -42,7 +43,10 @@ export const addOrder = async (req: AuthRequest, res: Response,next:NextFunction
    numberOfHours:data.numberOfHours,
    bunch:data.bunch,
    numberOfWorkders:data.numberOfWorkders,
-   customerAddress:data.customerAddress,
+   customerAddress:{
+    lat:data.lat,
+    lng:data.lng
+   },
    vehicleTypes:data?.vehicleTypes,
    orderDate:data.orderDate,
    totalPrice:price

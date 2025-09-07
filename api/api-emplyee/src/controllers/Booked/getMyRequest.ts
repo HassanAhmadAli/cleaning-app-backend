@@ -18,7 +18,7 @@ export const getMyRequest = async (req: AuthRequest, res: Response,_next:NextFun
       filter: {'employeeIds.employe':id},
       page,
       limit,
-      select:['-employeeIds'],
+      select:['-employeeIds','-status'],
       populate:'order',
       selPopulate:' customerAddress orderDate'
 

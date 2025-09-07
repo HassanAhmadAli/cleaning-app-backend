@@ -5,7 +5,8 @@ import {  ObjectIDSchema,ServicesCompanyModel,Order,OrderSchema,AppError,BunchMo
 
 //zod schema
 const updateOrderSchema = OrderSchema.pick({
-      customerAddress:true,
+      lat:true,
+      lng:true,
       numberOfHours:true,
       numberOfWorkders:true,
       vehicleTypes: true,
@@ -38,7 +39,8 @@ export const updateOrder = async (req: AuthRequest, res: Response,next:NextFunct
     numberOfHours:data.numberOfHours,
     numberOfWorkders:data.numberOfWorkders,
     bunch:data.bunch,
-    customerAddress:data.customerAddress,
+    'customerAddress.lat':data.lat,
+    'customerAddress.lng':data.lng,
     orderDate:data.orderDate
   },{new:true})
   const addprice = await BunchModel.findById(infoOrder?.bunch)

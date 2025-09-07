@@ -45,7 +45,10 @@ const orderSchema = new mongoose.Schema({
             enum: ['sedan', 'suv', 'truck', 'van', 'motorcycle'],
             required: false
         },
-    customerAddress: { type: String, required: true },
+    customerAddress: {   
+    lat: { type: String, required: true },
+    lng: { type: String, required: true }, 
+},
     totalPrice: { type: Number, required: true },
     orderDate: { type:String , required: true },
 }, { timestamps: true });

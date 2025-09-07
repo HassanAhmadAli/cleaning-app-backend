@@ -16,7 +16,8 @@ export const OrderDetailsSchema = z.object({
 
 export const OrderSchema = z.object({
     status: z.enum( ["Active", "Pending", "Failed","Finished"]),
-    customerAddress: z.string().min(1),
+    lat: z.string(),
+    lng: z.string(),
     numberOfHours:z.number().positive(),
     numberOfWorkders:z.number().positive(),
     vehicleTypes: z.enum(['sedan', 'suv', 'truck', 'van', 'motorcycle']).optional(),
